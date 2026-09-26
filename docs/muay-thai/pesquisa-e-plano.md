@@ -4,7 +4,7 @@ Pesquisa: 25–26/09/2026. Estado: **proposta de conteúdo, sem implementação 
 
 ## 1. Contexto real do projeto
 
-O Ritmo é uma PWA pessoal de rotina, local e utilizável offline. O treino matinal de Muay Thai previsto em [`03_treino_muay_thai_matinal.txt`](../../03_treino_muay_thai_matinal.txt) ocorre segunda e quarta, 06h20–06h40, com sexta opcional. O objetivo atual é técnica, movimentação e condicionamento em sessões curtas.
+O Ritmo é uma PWA pessoal de rotina, local e utilizável offline. O treino matinal de Muay Thai previsto em [`03_treino_muay_thai_matinal.txt`](../rotina/03_treino_muay_thai_matinal.txt) ocorre segunda e quarta, 06h20–06h40, com sexta opcional. O objetivo atual é técnica, movimentação e condicionamento em sessões curtas.
 
 **Premissa do plano:** o usuário está liberado para todas as modalidades; impacto e potência que envolvem o braço esquerdo progridem de forma gradual, e dor é o principal sinal para interromper ou regredir.
 
