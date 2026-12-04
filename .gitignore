@@ -1,3 +1,8 @@
 # Arquivos temporários gerados ao consultar skills locais em Python.
 __pycache__/
 *.py[cod]
+
+# Documentos pessoais de planejamento (mantidos apenas localmente)
+docs/rotina/
+docs/nutricao/
+docs/muay-thai/transcricoes/

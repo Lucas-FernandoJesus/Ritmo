@@ -88,7 +88,7 @@ Ritmo/
 - Skills locais ficam somente em `.agents/skills/` na raiz; o lock correspondente também fica na raiz. Não há instalação ou configuração global nesta reorganização.
 - Consulte o [índice da coleção](../.agents/skills/README.md) para distinguir aplicação, leitura e avaliação. O manifesto local registra todas as cópias; o lock na raiz conserva os metadados originais da ferramenta de instalação. As fontes globais e de plugins foram preservadas para outros projetos.
 - `node_modules/`, `dist/` e `test-results/` são gerados e ignorados pelo Git. Não mova esses resultados para `src/` ou `docs/`.
-- Caminhos `sourceFile` da rotina continuam relativos à raiz em `docs/rotina/`. IDs persistidos e formatos de backup são preservados; o IndexedDB atual está na versão 7, com migrações para dados anteriores.
+- O campo `sourceFile` da rotina identifica o documento de planejamento de origem, mantido fora do repositório público. IDs persistidos e formatos de backup são preservados; o IndexedDB atual está na versão 7, com migrações para dados anteriores.
 
 ## Verificação
 

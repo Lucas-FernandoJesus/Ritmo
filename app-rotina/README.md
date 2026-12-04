@@ -47,7 +47,7 @@ Em **Ajustes**, selecione **Exportar backup JSON**. Guarde o arquivo fora do apa
 
 ## Nutrição
 
-A tela apresenta o objetivo escolhido de déficit de 20% como **meta em calibração**: ingestão de referência igual a 0,8 vezes o gasto de manutenção, ainda não medido. Mostra refeições práticas ligadas a força e Muay Thai, registros de peso e cintura e um diário qualitativo de quatro refeições. O resumo semanal compara os últimos sete dias completos aos sete anteriores usando somente medidas, refeições, treinos e gastos alimentares registrados. Ausência de histórico aparece como **Sem dados**; a comparação não atribui causa às mudanças. O diário não calcula calorias e nenhuma meta calórica, porção ou peso-alvo é fixada a partir de dados insuficientes. Os registros são locais, funcionam offline e entram no backup. O método de calibração e as refeições por dia estão em [alimentação e marmitas](../docs/rotina/07_alimentacao_e_marmitas.txt).
+A tela de Nutrição reúne metas configuráveis, sugestões de refeições e registros de acompanhamento, todos gravados apenas no aparelho.
 
 ## Financeiro
 
@@ -91,22 +91,10 @@ A tela segue a semana e o modo Normal, Reduzido ou Mínimo salvos no aparelho. C
 
 | Fonte | Dados e telas |
 |---|---|
-| `docs/rotina/00_LEIA_PRIMEIRO.txt` | prioridades, modos reduzido/mínimo e linguagem geral |
-| `docs/rotina/01_perfil_e_objetivos.txt` | contexto, trabalho, objetivos e segurança |
-| `docs/rotina/02_rotina_segunda_a_sexta.txt` | Hoje e Semana nos dias úteis |
-| `docs/rotina/03_treino_muay_thai_matinal.txt` | treino técnico, condições e alertas |
-| `docs/rotina/04_fortalecimento_e_cuidados_com_braco.txt` | treino leve, checagem e segurança |
-| `docs/rotina/05_escala_delivery_escolhida.txt` | turnos opcionais e alertas de pilotagem |
-| `docs/rotina/06_rotina_sabado_e_domingo.txt` | agenda do fim de semana |
-| `docs/rotina/07_alimentacao_e_marmitas.txt` | refeições e checklist de marmitas |
-| `docs/rotina/08_estudos_e_leitura.txt` | agenda e registros de estudo |
-| `docs/rotina/09_financas_e_controle_delivery.txt` | despesas, turnos e cálculos estimados |
-| `docs/rotina/10_limpeza_e_organizacao_da_casa.txt` | manutenção diária e checklist doméstico |
-| `docs/rotina/11_sono_jogos_e_celular.txt` | sono, lazer e preparação noturna |
-| `docs/rotina/12_plano_30_dias_e_checklist.txt` | Progresso e modos da rotina |
+| `src/features/routine/data.ts` | atividades padrão da rotina (Hoje, Semana e Progresso) |
 | `docs/muay-thai/` | Inventário das quatro playlists, fichas das aulas verificadas e proposta pedagógica usada na tela de Muay Thai; parte do plano editorial permanece para revisão visual |
 
-Cada atividade padrão conserva `sourceFile` como caminho relativo à raiz do repositório em `docs/rotina/`. Backups antigos podem conservar apenas o nome do arquivo; os IDs das atividades permanecem iguais. A camada `repository.ts` concentra o acesso local para permitir uma implementação futura de sincronização sem reescrever as telas.
+O campo `sourceFile` de cada atividade identifica o documento de planejamento de origem, mantido fora do repositório público. Backups antigos podem conservar apenas o nome do arquivo; os IDs das atividades permanecem iguais. A camada `repository.ts` concentra o acesso local para permitir uma implementação futura de sincronização sem reescrever as telas.
 
 As instruções gerais exibidas ao tocar nas outras atividades ficam em `src/features/routine/activity-guides.ts`, incorporadas ao aplicativo para funcionar offline. A evolução dos exercícios durante 24 semanas fica estruturada em `src/features/training/training-plan.ts`; a semana atual é uma preferência local incluída no backup, sem substituir o checklist inicial de 30 dias. As descrições gerais dos movimentos do fortalecimento foram conferidas com orientações de [exercícios de força do NHS](https://www.nhs.uk/live-well/exercise/strength-exercises/), [exercícios em pé do University Hospitals Sussex NHS Foundation Trust](https://www.uhsussex.nhs.uk/resources/standing-exercises-2/), [fortalecimento do quadril do Cambridge University Hospitals NHS Foundation Trust](https://www.cuh.nhs.uk/patient-information/hip-strengthening-exercises/), [atividade física para adultos do CDC](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html) e [recuperação de fraturas do antebraço da AAOS](https://orthoinfo.aaos.org/en/diseases--conditions/adult-forearm-fractures/); séries, progressões e critérios de segurança continuam alinhados ao arquivo `04_fortalecimento_e_cuidados_com_braco.txt`.
 
