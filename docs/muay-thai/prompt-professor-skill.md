@@ -8,7 +8,7 @@ Use $skill-creator para criar e instalar globalmente uma skill Codex chamada `mu
 
 ## Contexto (carry forward)
 - No projeto Ritmo, consulte AGENTS.md, docs/rotina/03_treino_muay_thai_matinal.txt, docs/muay-thai/pesquisa-e-plano.md, inventario.md, fichas.md e docs/muay-thai/transcricoes/README.md. Há 127 legendas originais salvas por ID de vídeo, quatro vídeos públicos sem fala aproveitável e 12 vídeos de membros inacessíveis.
-- O Ritmo já tem sessões curtas, rounds e progressão de 24 semanas. O usuário confirmou liberação para todas as modalidades e ausência de restrição específica; impacto e potência do braço esquerdo devem progredir gradualmente, com dor como principal sinal de interrupção.
+- O Ritmo já tem sessões curtas, rounds e progressão de 24 semanas. O usuário confirmou liberação para todas as modalidades e ausência de restrição específica; impacto e potência do braço esquerdo devem progredir gradualmente, com dor como principal sinal de interrupção. Não use o treino como teste de tolerância.
 - A skill global também deve servir fora do Ritmo. Só leia arquivos do Ritmo quando estiver nesse repositório; não dependa deles para funcionar em outros projetos.
 
 ## Escopo

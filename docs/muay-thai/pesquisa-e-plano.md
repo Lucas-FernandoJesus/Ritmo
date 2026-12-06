@@ -6,7 +6,7 @@ Pesquisa: 25–26/09/2026; transcrições coletadas em 30/09/2026; revisão e in
 
 O Ritmo é uma PWA pessoal de rotina, local e utilizável offline. O treino matinal de Muay Thai previsto em `03_treino_muay_thai_matinal.txt` ocorre segunda e quarta, 06h20–06h40, com sexta opcional. O objetivo atual é técnica, movimentação e condicionamento em sessões curtas.
 
-**Premissa do plano:** o usuário está liberado para todas as modalidades; impacto e potência que envolvem o braço esquerdo progridem de forma gradual, e dor é o principal sinal para interromper ou regredir.
+**Premissa do plano:** o usuário está liberado para todas as modalidades, sem restrição específica. Impacto e potência que envolvem o braço esquerdo progridem de forma gradual, e dor é o principal sinal para interromper ou regredir. **Não descrevê-lo como alguém proibido de usar saco, manopla ou parceiro.**
 
 O plano codificado aplica essa confirmação em seis estágios: sombra; contato técnico leve; aumento de uma variável por vez; impacto moderado; integração da modalidade escolhida; e consolidação sem teste máximo. Saco, manopla e parceiro entram dentro dos rounds já existentes, sem aumentar automaticamente o volume. Parceiro e sparring continuam exigindo o contexto normal de segurança e supervisão da modalidade; sparring não faz parte da sessão solo de 20 minutos.
 
