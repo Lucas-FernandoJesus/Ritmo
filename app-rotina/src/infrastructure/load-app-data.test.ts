@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultSettings } from '../core/domain'
+import { defaultSettings } from '../core/settings'
 import { loadAppData, type AppDataSource } from './load-app-data'
 
 describe('loadAppData', () => {

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { defaultSettings, localDateKey, MAX_BACKUP_BYTES, validateBackup, withScheduleStart } from '../../../core/domain'
+import { defaultSettings, withScheduleStart } from '../../../core/settings'
+import { localDateKey } from '../../../core/dates'
+import { MAX_BACKUP_BYTES, validateBackup } from '../../../core/validation'
 import { createRestorableBackupBlob } from '../backup-file'
 import type { AppSettings, BackupData, RoutineItem, StoragePersistence } from '../../../core/types'
 import { PageTitle } from '../../../components/FormPrimitives'

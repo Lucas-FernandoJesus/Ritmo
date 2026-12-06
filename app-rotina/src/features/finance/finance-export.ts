@@ -1,4 +1,4 @@
-import { formatMoney } from '../../core/domain'
+import { formatMoney } from '../../core/money'
 import { financialStatusLabels, financialTypeLabels, summarizeFinance, type FinancialMovement } from './finance'
 
 export interface FinanceReport { rows: readonly FinancialMovement[]; start: string; end: string; today: string }

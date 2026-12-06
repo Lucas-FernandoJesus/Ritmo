@@ -1,21 +1,16 @@
 import { expect, goToTab, openAppOnTuesday, restoreBackup, test } from './fixtures'
 import { readFile } from 'node:fs/promises'
 
-for (const theme of ['light', 'dark'] as const) test(`plano nutricional de consulta no tema ${theme}`, async ({ page }) => {
+for (const theme of ['light', 'dark'] as const) test(`registro diário e plano alimentar separados no tema ${theme}`, async ({ page }) => {
   await openAppOnTuesday(page)
   await goToTab(page, 'Ajustes')
   await page.getByRole('button', { name: theme === 'light' ? 'Claro' : 'Escuro', exact: true }).click()
   await goToTab(page, 'Nutrição')
 
   await expect(page.getByRole('heading', { name: 'Nutrição', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Déficit de 20% em calibração' })).toBeVisible()
-  await expect(page.getByText('Meta calórica individual', { exact: true })).toBeVisible()
-  await expect(page.getByText('0,8 × gasto de manutenção', { exact: true })).toBeVisible()
   await expect(page.getByText(/O diário de refeições não calcula calorias/)).toBeVisible()
-  await expect(page.getByText('Peso a confirmar na balança', { exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Refeições simples para começar', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Compras para 7 dias', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Como acompanhar e ajustar', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Como medir a cintura', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Refeições simples para começar', exact: true })).toHaveCount(0)
   const weeklyOverview = page.getByRole('region', { name: 'Resumo semanal da nutrição' })
   await expect(weeklyOverview).toBeVisible()
   await expect(weeklyOverview).toContainText('Dados ainda insuficientes')
@@ -25,6 +20,17 @@ for (const theme of ['light', 'dark'] as const) test(`plano nutricional de consu
   await expect(emptyMealSummary).not.toContainText('0 realizadas')
   await expect(page.locator('#main-content')).toBeFocused()
   await page.screenshot({ path: test.info().outputPath(`nutrition-${theme}.png`), fullPage: true })
+
+  await goToTab(page, 'Plano alimentar')
+  await expect(page.getByRole('heading', { name: 'Plano alimentar', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Déficit de 20% em calibração' })).toBeVisible()
+  await expect(page.getByText('Meta calórica individual', { exact: true })).toBeVisible()
+  await expect(page.getByText('0,8 × gasto de manutenção', { exact: true })).toBeVisible()
+  await expect(page.getByText('Peso a confirmar na balança', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Refeições simples para começar', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Compras para 7 dias', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Como acompanhar e ajustar', exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Resumo semanal da nutrição' })).toHaveCount(0)
 
   await page.setViewportSize({ width: 320, height: 568 })
   await expect(page.getByRole('heading', { name: 'Refeições simples para começar', exact: true })).toBeVisible()
@@ -43,6 +49,7 @@ test('salva uma medida corporal no aparelho e a recupera após recarregar', asyn
 
   await expect(page.getByRole('status')).toContainText('Medida salva')
   await expect(page.getByRole('row', { name: /22\/09\/2026 100,0 kg 110,5 cm/ })).toBeVisible()
+  await goToTab(page, 'Plano alimentar')
   await expect(page.locator('.nutrition-target')).toContainText('100,0 kg')
   await expect(page.locator('.nutrition-target')).not.toContainText('Sem registro')
 
@@ -50,6 +57,7 @@ test('salva uma medida corporal no aparelho e a recupera após recarregar', asyn
   await expect(page.getByRole('heading', { name: 'Um dia de cada vez.', exact: true })).toBeVisible()
   await goToTab(page, 'Nutrição')
   await expect(page.getByRole('row', { name: /22\/09\/2026 100,0 kg 110,5 cm/ })).toBeVisible()
+  await goToTab(page, 'Plano alimentar')
   await expect(page.locator('.nutrition-target')).toContainText('100,0 kg')
 })
 

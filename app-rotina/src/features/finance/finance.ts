@@ -1,4 +1,5 @@
-import { localDateKey, shiftDuration, weekBounds } from '../../core/domain'
+import { localDateKey, weekBounds } from '../../core/dates'
+import { shiftDuration } from '../../core/delivery'
 import { moneyRatio, subtractMoney, sumMoney } from '../../core/money'
 import { planOccurrences, plannedMovements } from './finance-plans'
 import type { DeliveryCostKind, DeliveryShift, Expense, FinancialRecord, FinancialType, InstallmentPlan, PaymentMethod, RecurringPlan } from '../../core/types'

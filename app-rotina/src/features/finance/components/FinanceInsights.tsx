@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatMoney } from '../../../core/domain'
+import { formatMoney } from '../../../core/money'
 import { dateLabel, numberLabel, percentLabel, type FinanceAnalysis, type FinancialAlert, type PeriodComparison } from '../finance-analysis'
 import type { DashboardSeries, DashboardValue } from '../../dashboard/dashboard'
 import { ProgressChart } from '../../../components/ProgressChart'

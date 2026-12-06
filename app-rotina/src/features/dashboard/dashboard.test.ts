@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { localDateKey } from '../../core/domain'
+import { localDateKey } from '../../core/dates'
 import { buildDashboard, type DashboardCategory, type DashboardInput, type DashboardPeriod, type DashboardViewModel } from './dashboard'
 import type { DailyCompletion, DailyPlanActivity, DailyPlanSnapshot, DeliveryShift, Expense, StudyLog } from '../../core/types'
 

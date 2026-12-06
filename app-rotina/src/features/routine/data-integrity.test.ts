@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { defaultSettings, filterRoutineForDay } from '../../core/domain'
+import { defaultSettings } from '../../core/settings'
+import { filterRoutineForDay } from '../../core/routine'
 import { progressPlan, routineItems } from './data'
 
 const expectedSources = new Set([

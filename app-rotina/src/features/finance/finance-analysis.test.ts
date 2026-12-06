@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { buildFinancialMovements, deliveryFinancials, financialPeriod } from './finance'
 import { calculateBudgetUsage, calculateGoalProgress, calculatePeriodComparison, calculateProjectedBalance, calculateFinancialAlerts, calculateDeliveryPerformance, calculateExpenseTrend, buildFinanceAnalysis, financialSeries } from './finance-analysis'
-import { categoryBudgetId, defaultSettings, isValidCategoryBudget, isValidFinancialGoal, validateBackup } from '../../core/domain'
+import { categoryBudgetId, isValidCategoryBudget, isValidFinancialGoal, validateBackup } from '../../core/validation'
+import { defaultSettings } from '../../core/settings'
 import type { CategoryBudget, DeliveryShift, FinancialGoal, FinancialRecord } from '../../core/types'
 import { sumMoney, subtractMoney } from '../../core/money'
 

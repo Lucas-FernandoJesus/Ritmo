@@ -230,7 +230,7 @@ test('permite operar os controles pelo teclado e mantém o progresso semanal e o
   await expect(annualButton).toHaveAttribute('aria-pressed', 'true')
 
   await expect(page.getByRole('region', { name: 'Progresso desta semana' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Plano inicial de 30 dias', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Plano inicial de 30 dias', exact: true })).toHaveCount(0)
 })
 
 for (const theme of ['light', 'dark'] as const) {

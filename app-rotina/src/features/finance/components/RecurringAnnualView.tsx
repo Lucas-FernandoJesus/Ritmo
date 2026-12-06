@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatMoney, paymentMethodLabel } from '../../../core/domain'
+import { formatMoney, paymentMethodLabel } from '../../../core/money'
 import type { FinancialRecord, RecurringPlan } from '../../../core/types'
 import { dateLabel } from '../finance-analysis'
 import { buildRecurringAnnualOverview, type PlanOccurrence, type RecurringAnnualState } from '../finance-plans'

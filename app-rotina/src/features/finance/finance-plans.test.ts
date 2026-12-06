@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { defaultSettings, isValidAssetAccount, isValidInstallmentPlan, isValidRecurringPlan, validateBackup } from '../../core/domain'
+import { defaultSettings } from '../../core/settings'
+import { isValidAssetAccount, isValidInstallmentPlan, isValidRecurringPlan, validateBackup } from '../../core/validation'
 import { accountBalances, buildRecurringAnnualOverview, calculateScenario, createOccurrenceRecord, financeSyncSnapshot, installmentAmounts, installmentProgress, planOccurrences, plannedMovements } from './finance-plans'
 import { buildMonthlyClosing } from './finance-closing'
 import { buildFinancialMovements, summarizeFinance } from './finance'

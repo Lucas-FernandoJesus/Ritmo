@@ -27,42 +27,6 @@ npm run preview -- --host
 
 Abra o endereço exibido pelo Vite. Em `localhost`, a instalação pode ser testada no próprio computador pelo menu **Instalar app** do navegador.
 
-## Publicar no GitHub Pages e instalar no celular
-
-O fluxo em `.github/workflows/pages.yml` executa lint, testes unitários, checagem de tipos, build e testes de navegador em PRs para `main` e em alterações na branch `main`. A publicação de `dist` só começa depois dessas verificações. Depois de enviar este código para um repositório GitHub, abra **Settings → Pages → Build and deployment → Source** e escolha **GitHub Actions**. O endereço será `https://USUARIO.github.io/REPOSITORIO/` para um repositório comum, ou `https://USUARIO.github.io/` para um repositório com esse nome. O build detecta automaticamente esses dois formatos. Se usar domínio próprio na raiz, defina a variável de repositório `RITMO_BASE_PATH` como `/` em **Settings → Secrets and variables → Actions → Variables**.
-
-Abra o endereço publicado no navegador do celular **com internet uma vez** e aguarde o carregamento. No Android, use o menu do Chrome → **Instalar app**. No iPhone, use o Safari → **Compartilhar** → **Adicionar à Tela de Início**. Antes de depender do modo offline, abra o ícone instalado uma vez e teste com o modo avião ativado. Depois da instalação e do cache inicial, as telas e os registros locais funcionam sem rede. Atualizações do aplicativo exigem uma nova conexão. A primeira instalação exige HTTPS; um endereço HTTP da rede local não oferece a mesma instalação offline.
-
-Os dados ficam no IndexedDB do navegador de cada aparelho: não são enviados ao GitHub e não sincronizam automaticamente. Apagar os dados do navegador pode removê-los. Faça backups JSON regularmente. O site e os arquivos publicados pelo GitHub Pages são públicos; não inclua backups ou informações pessoais no repositório.
-
-## Navegação
-
-Em telas pequenas, **Menu** fica no cabeçalho fixo para não cobrir os cards. Em telas maiores, o botão permanece flutuante. O menu de tela inteira reúne **Rotina** (Hoje, Semana, Estudos e Progresso), **Saúde** (Treinos e Nutrição) e **Trabalho e dinheiro** (Delivery e Financeiro). Ajustes fica fora das três áreas; Entrada e Saída são ações rápidas do Financeiro. Dentro de cada área, uma navegação local mostra somente seus destinos. Escolher uma opção navega sem recarregar; o X ou Esc fecha mantendo a tela atual. O diálogo controla foco, bloqueia o fundo e funciona offline nos dois temas. As três áreas compartilham a mesma instalação, os dados locais e o backup.
-
-Novas instalações começam no modo **Claro — Azul claro**, com fundo plano, cards brancos e sem fontes ou imagens externas. Quem já salvou o modo Escuro continua nele até escolher **Claro** em Ajustes > Aparência; essa escolha é salva somente neste aparelho.
-
-## Backup
-
-Em **Ajustes**, selecione **Exportar backup JSON**. Guarde o arquivo fora do aparelho. A tela mostra a última exportação registrada neste aparelho e lembra de exportar novamente após 30 dias. Esse registro local não confirma que o arquivo foi guardado em segurança. Para restaurar, use **Importar backup JSON**: o app valida o formato e a versão e mostra uma prévia com a data e a quantidade de registros por categoria. Confira o arquivo antes de selecionar **Substituir dados por este backup**; **Cancelar importação** mantém os dados atuais. A confirmação substitui todos os dados deste aparelho, inclusive esvaziando coleções ausentes no arquivo. Exportação e importação aceitam arquivos de até 10 MB. Backups novos incluem os snapshots diários usados no progresso semanal, enquanto backups antigos sem esse campo continuam aceitos.
-
-## Nutrição
-
-A tela de Nutrição reúne metas configuráveis, sugestões de refeições e registros de acompanhamento, todos gravados apenas no aparelho.
-
-## Financeiro
-
-**Visão geral** reúne o resumo do período, alertas e histórico unificado. **Registrar** abre quatro intenções: Entrada, Saída, A receber e A pagar. Novas saídas manuais são despesas; entradas e valores em aberto usam registros financeiros. Receber ou pagar atualiza o mesmo registro, sem criar cópia. Turnos são cadastrados em **Trabalho e dinheiro > Delivery**; o atalho **Registrar despesa no Financeiro** nessa tela abre o mesmo cadastro de Saída do Financeiro. Estudos tem acesso direto em **Rotina**.
-
-As áreas internas separam **Planejamento** (metas, orçamentos, recorrências e parcelas), **Patrimônio** (contas e transferências), **Análises** (comparações, projeção e detalhes do delivery) e **Ferramentas** (fechamento mensal, simulador e exportações CSV, Excel e PDF). Ocorrências planejadas só viram lançamentos quando confirmadas e não se duplicam nas projeções. O IndexedDB atual está na versão 7, preserva dados antigos e inclui as estruturas novas no backup; não há backend ou sincronização externa.
-
-O Financeiro consolida automaticamente receitas e custos dos turnos, despesas e movimentações avulsas. O histórico oferece filtros por período, tipo, categoria, origem e status, além de busca por descrição. Hoje, semana civil, mês civil, ano civil e período personalizado atualizam o resumo e as análises. **Progresso** mostra um resumo financeiro correspondente ao mês ou ano selecionado na Dashboard.
-
-Metas têm progresso automático; orçamentos mensais acompanham o consumo por categoria ou custo específico do delivery. Comparações e tendências distinguem histórico ausente de zero. O fluxo dos próximos 7, 15 e 30 dias separa saldo realizado e projeção, incluindo alertas de vencimento e risco de saldo negativo. Delivery mostra bruto, despesas pagas, líquido operacional e resultado após reserva, além de taxas por hora, médias, custos e comparações de turnos. Metas e orçamentos são planejamento, nunca movimentações. A Dashboard destaca uma meta e os alertas prioritários. Tudo permanece offline, com backup compatível com versões anteriores.
-
-O saldo é entradas recebidas menos saídas pagas no período; não inclui saldo inicial de conta, créditos, pendências nem datas futuras. Sem registros realizados, aparece **Sem dados**. A reserva de manutenção do delivery permanece uma previsão: reduz a renda líquida estimada e aparece como valor reservado, sem simular um pagamento. Despesas adicionais entram no resultado do delivery quando vinculadas explicitamente a um turno; não registre novamente um gasto já informado nele.
-
-O turno calcula as horas automaticamente pelo início e fim, inclusive após a meia-noite. Todos os campos monetários usam máscara brasileira durante a digitação: `123456` vira `R$ 1.234,56`, persistido como número `1234.56`. Os backups incluem os novos lançamentos, e a atualização do IndexedDB preserva as coleções anteriores. Consulte [a arquitetura e as regras financeiras](../docs/financeiro.md).
-
 Para executar os testes no Edge instalado, sem baixar o Chromium do Playwright:
 
 ```bash
@@ -71,31 +35,18 @@ npm run test:e2e -- --config=playwright.edge.config.ts --workers=2
 
 `node scripts/visual-review.mjs` executa essa mesma suíte e gera as capturas em `test-results/`, sem exigir um navegador aberto manualmente.
 
-## Progresso automático
+## Publicar no GitHub Pages e instalar no celular
 
-Ao abrir a aplicação, o Ritmo salva no IndexedDB um snapshot das atividades previstas de segunda a domingo e do modo aplicável. Mudanças de modo atualizam somente o dia atual e os dias seguintes; dias anteriores permanecem associados ao planejamento que estava registrado.
+O fluxo em `.github/workflows/pages.yml` executa lint, testes unitários, checagem de tipos, build e testes de navegador em PRs para `main` e em alterações na branch `main`. A publicação de `dist` só começa depois dessas verificações. Depois de enviar este código para um repositório GitHub, abra **Settings → Pages → Build and deployment → Source** e escolha **GitHub Actions**. O endereço será `https://USUARIO.github.io/REPOSITORIO/` para um repositório comum, ou `https://USUARIO.github.io/` para um repositório com esse nome. O build detecta automaticamente esses dois formatos. Se usar domínio próprio na raiz, defina a variável de repositório `RITMO_BASE_PATH` como `/` em **Settings → Secrets and variables → Actions → Variables**.
 
-Atividades fixas e flexíveis contam como obrigatórias. Um dia é concluído quando todas elas estão marcadas como concluídas; atividades opcionais não bloqueiam e atividades puladas não contam. O indicador semanal soma os dias e as atividades obrigatórias de segunda-feira até hoje, sem antecipar os dias futuros, e compara o mesmo trecho da semana anterior quando há histórico. O plano inicial de 30 dias e a semana do treino continuam manuais.
+Abra o endereço publicado no navegador do celular **com internet uma vez** e aguarde o carregamento. No Android, use o menu do Chrome → **Instalar app**. No iPhone, use o Safari → **Compartilhar** → **Adicionar à Tela de Início**. Antes de depender do modo offline, abra o ícone instalado uma vez e teste com o modo avião ativado. Depois da instalação e do cache inicial, as telas e os registros locais funcionam sem rede. Atualizações do aplicativo exigem uma nova conexão. A primeira instalação exige HTTPS; um endereço HTTP da rede local não oferece a mesma instalação offline.
 
-Registros de estudo, delivery e despesa podem oferecer a conclusão da atividade correspondente quando há um único vínculo aplicável. A confirmação é sempre explícita e uma atividade já concluída não é oferecida novamente.
+Os dados ficam no IndexedDB do navegador de cada aparelho: não são enviados ao GitHub e não sincronizam automaticamente. Apagar os dados do navegador pode removê-los. Faça backups JSON regularmente. O site e os arquivos publicados pelo GitHub Pages são públicos; não inclua backups ou informações pessoais no repositório.
 
-## Consultar o treino do dia
+## Backup
 
-Em **Hoje** ou **Semana**, a atividade de segunda/quarta abre o Muay Thai técnico, terça abre o fortalecimento A, quinta abre o fortalecimento B e sexta abre o Muay Thai leve opcional. A aba **Treinos** reúne esses quatro acessos e a escolha manual da semana do plano; **Progresso** mostra o andamento semanal e o checklist de 30 dias. O botão de retorno e o Voltar do navegador devolvem à tela anterior. Os endereços `?treino=A`, `?treino=B`, `?treino=muay-mon` e `?treino=muay-fri` também abrem as sessões diretamente.
+Em **Ajustes**, selecione **Exportar backup JSON**. Guarde o arquivo fora do aparelho. A tela mostra a última exportação registrada neste aparelho e lembra de exportar novamente após 30 dias. Esse registro local não confirma que o arquivo foi guardado em segurança. Para restaurar, use **Importar backup JSON**: o app valida o formato e a versão e mostra uma prévia com a data e a quantidade de registros por categoria. Confira o arquivo antes de selecionar **Substituir dados por este backup**; **Cancelar importação** mantém os dados atuais. A confirmação substitui todos os dados deste aparelho, inclusive esvaziando coleções ausentes no arquivo. Exportação e importação aceitam arquivos de até 10 MB. Backups novos incluem os snapshots diários usados no progresso semanal, enquanto backups antigos sem esse campo continuam aceitos.
 
-O condicionamento mais intenso usa os rounds já previstos de Muay Thai: adaptação técnica nas semanas 1–4, no máximo uma manhã condicional nas semanas 5–7 e até duas nas semanas seguintes quando a recuperação e a técnica permitirem. As semanas de consolidação e a sexta opcional continuam leves. Os treinos A e B não são substituídos pelo cardio.
+## Funcionamento das telas
 
-A tela segue a semana e o modo Normal, Reduzido ou Mínimo salvos no aparelho. Cada movimento de fortalecimento mostra a prescrição do plano, um exemplo prático em português e um link individual que abre o YouTube em outra aba. As práticas de Muay Thai são opções dentro dos rounds existentes, com instruções adaptadas e trechos das aulas pesquisadas. As fontes de Muay tiveram conteúdo verbal verificado e alguns trechos de base, passos, joelhada, jab, teep, check e chute circular foram vistos por amostragem; combinações e saídas ainda dependem principalmente de transcrição. As instruções continuam disponíveis offline; os vídeos exigem conexão. Os catálogos ficam em `src/features/training/exercise-demos.ts` e `src/features/training/muay-exercises.ts`, com pesquisa e limitações documentadas em `docs/muay-thai/`.
-
-## Fontes e destinos
-
-| Fonte | Dados e telas |
-|---|---|
-| `src/features/routine/data.ts` | atividades padrão da rotina (Hoje, Semana e Progresso) |
-| `docs/muay-thai/` | Inventário das quatro playlists, fichas das aulas verificadas e proposta pedagógica usada na tela de Muay Thai; parte do plano editorial permanece para revisão visual |
-
-O campo `sourceFile` de cada atividade identifica o documento de planejamento de origem, mantido fora do repositório público. Backups antigos podem conservar apenas o nome do arquivo; os IDs das atividades permanecem iguais. A camada `repository.ts` concentra o acesso local para permitir uma implementação futura de sincronização sem reescrever as telas.
-
-As instruções gerais exibidas ao tocar nas outras atividades ficam em `src/features/routine/activity-guides.ts`, incorporadas ao aplicativo para funcionar offline. A evolução dos exercícios durante 24 semanas fica estruturada em `src/features/training/training-plan.ts`; a semana atual é uma preferência local incluída no backup, sem substituir o checklist inicial de 30 dias. As descrições gerais dos movimentos do fortalecimento foram conferidas com orientações de [exercícios de força do NHS](https://www.nhs.uk/live-well/exercise/strength-exercises/), [exercícios em pé do University Hospitals Sussex NHS Foundation Trust](https://www.uhsussex.nhs.uk/resources/standing-exercises-2/), [fortalecimento do quadril do Cambridge University Hospitals NHS Foundation Trust](https://www.cuh.nhs.uk/patient-information/hip-strengthening-exercises/), [atividade física para adultos do CDC](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html) e [recuperação de fraturas do antebraço da AAOS](https://orthoinfo.aaos.org/en/diseases--conditions/adult-forearm-fractures/); séries, progressões e critérios de segurança continuam alinhados ao arquivo `04_fortalecimento_e_cuidados_com_braco.txt`.
-
-A pesquisa de Muay Thai está em [docs/muay-thai/pesquisa-e-plano.md](../docs/muay-thai/pesquisa-e-plano.md). O [inventário](../docs/muay-thai/inventario.md) registra todas as posições e limitações de acesso, e as [fichas](../docs/muay-thai/fichas.md) preservam as observações por vídeo verificado. A tela de Muay usa práticas selecionadas dessa pesquisa; rounds, duração e limites continuam definidos pelo plano de 24 semanas.
+O destino de cada ação, a navegação, o progresso automático, os treinos e as fontes de dados estão no [mapa de telas e funcionalidades](../docs/telas-e-funcionalidades.md). As regras do Financeiro estão em [Financeiro do Ritmo](../docs/financeiro.md) e a identidade visual em [Sistema de interface](../docs/design-system/ritmo/MASTER.md).

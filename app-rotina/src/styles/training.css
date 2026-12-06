@@ -1,0 +1,54 @@
+/* Treinos: sessões A/B e Muay Thai. */
+.workout-view { max-width: 900px; margin: 0 auto; }
+.workout-back { margin: 0 0 12px; padding: 0 4px; }
+.workout-title { margin-bottom: 16px; }
+.workout-summary, .workout-exercise, .workout-finish { border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: var(--surface); }
+.workout-summary { padding: 20px; }
+.workout-summary > p { margin-top: 16px; color: var(--muted); }
+.workout-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.workout-stats > div { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: var(--radius-md); background: var(--surface-soft); }
+.workout-stats span { color: var(--muted); font-size: .78rem; }
+.workout-stats strong { color: var(--primary-text); line-height: 1.25; }
+.workout-flow { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.workout-flow li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.workout-flow strong { color: var(--primary-text); }
+.workout-flow span { color: var(--muted); }
+.workout-section-heading { margin: 28px 0 14px; }
+.workout-exercises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.workout-exercise { min-width: 0; padding: 18px; }
+.workout-exercise-heading { display: flex; align-items: flex-start; gap: 12px; }
+.workout-order { color: var(--accent-text); font-size: .8rem; font-weight: 800; padding-top: 3px; font-variant-numeric: tabular-nums; }
+.workout-exercise-heading h3 { font-size: 1.08rem; }
+.workout-amount { display: inline-block; margin-top: 4px; color: var(--primary-text); font-size: .86rem; font-weight: 700; }
+.workout-prescription { margin-top: 14px; line-height: 1.55; }
+.workout-example { margin-top: 14px; padding: 12px; border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-soft); }
+.workout-example strong { color: var(--primary-text); font-size: .82rem; }
+.workout-example p { margin-top: 5px; font-size: .92rem; line-height: 1.5; }
+.workout-video-link { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; text-decoration: none; }
+.workout-video-link span { font-size: 1.1rem; }
+.workout-video-caption { margin-top: 9px; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.muay-practice-card { display: flex; flex-direction: column; }
+.muay-practice-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.muay-practice-meta span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--primary-text); font-size: .75rem; font-weight: 750; }
+.muay-recommendation { display: grid; gap: 4px; margin-top: 14px; padding: 12px; border: 1px solid var(--line-soft); border-left: 4px solid var(--primary); border-radius: var(--radius-sm); background: var(--surface-soft); }
+.muay-recommendation.repeat, .muay-recommendation.prerequisites { border-left-color: var(--accent); }
+.muay-recommendation strong { font-size: .88rem; }
+.muay-recommendation p { color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.muay-technique-details { margin-top: 14px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.muay-technique-details summary { min-height: 44px; padding: 11px 0; cursor: pointer; color: var(--primary-text); font-weight: 700; }
+.muay-technique-details > div { display: grid; gap: 4px; margin-bottom: 12px; }
+.muay-technique-details strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .035em; }
+.muay-technique-details p, .muay-technique-details li { color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.muay-technique-details ul { display: grid; gap: 5px; margin: 0; padding-left: 20px; }
+.muay-progress-fieldset { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; border: 0; }
+.muay-progress-fieldset legend { padding: 0; font-weight: 750; }
+.muay-progress-fieldset > p { color: var(--muted); font-size: .82rem; }
+.muay-progress-fieldset > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.muay-progress-fieldset button { min-height: 44px; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font-size: .78rem; font-weight: 700; }
+.muay-progress-fieldset button[aria-pressed='true'] { border-color: var(--primary); background: var(--focus-panel); color: var(--on-focus); }
+.muay-progress-fieldset button[aria-pressed='true']::before { content: '✓ '; }
+.muay-progress-fieldset:disabled { opacity: .65; }
+.workout-offline { margin-top: 18px; color: var(--primary-text); }
+.workout-finish { display: grid; gap: 10px; margin-top: 22px; padding: 20px; }
+.workout-finish p { color: var(--muted); font-size: .9rem; }
+.workout-end-back { width: 100%; margin-top: 18px; }

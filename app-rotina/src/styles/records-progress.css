@@ -1,0 +1,70 @@
+/* Subnavegação, Estudos/Delivery, formulários, checklists e Progresso. */
+.subnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 20px; }
+.subnav button { min-height: 48px; padding: 7px 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font-size: .85rem; }
+.subnav button.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 700; }
+.records-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr); gap: 20px; align-items: start; }
+.form-card, .record-list, .settings-section { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 20px; }
+.form-card h2, .record-list h2, .settings-section h2, .danger-section h2 { margin-bottom: 14px; }
+.form-group { width: 100%; padding: 16px 0 2px; border-top: 1px solid var(--line-soft); }
+.form-group legend { float: left; width: 100%; margin-bottom: 12px; color: var(--primary-text); font-size: .93rem; }
+.form-group legend + * { clear: both; }
+.calculation { margin: 4px 0 16px; }
+.calculation h3 { font-size: .93rem; margin-bottom: 9px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.field { display: block; min-width: 0; margin-bottom: 14px; }
+.form-card > .primary-button { width: 100%; margin-top: 6px; }
+.result-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; margin: 6px 0 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); }
+.result-strip div { min-width: 0; display: flex; flex-direction: column; }
+.result-strip span { color: var(--muted); font-size: .78rem; }
+.result-strip strong { margin-top: 2px; font-size: 1rem; overflow-wrap: anywhere; }
+.result-strip div:first-child strong { font-size: 1.3rem; color: var(--primary-text); }
+.fine-print { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.record-row { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line-soft); }
+.record-row > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.record-row strong { overflow-wrap: anywhere; }
+.record-row > strong { white-space: nowrap; color: var(--primary-text); }
+.record-row span { color: var(--muted); font-size: .78rem; }
+.checklist-columns, .progress-weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.checklist-row { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 10px 0; border-top: 1px solid var(--line-soft); cursor: pointer; }
+.checklist-row input { width: 22px; min-height: 22px; height: 22px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--primary); }
+.checklist-row input:checked + span { color: var(--muted); }
+.progress-summary { display: flex; flex-direction: column; gap: 14px; background: var(--surface-soft); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; }
+.progress-summary > div:first-child { display: flex; flex-direction: column; }
+.progress-summary strong { font-size: 1.15rem; }
+.progress-summary span { color: var(--muted); font-size: .85rem; }
+.weekly-comparison { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); }
+.weekly-comparison strong { color: var(--ink); font-size: inherit; }
+.progress-track { width: 100%; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.progress-track span { display: block; height: 100%; background: var(--primary); border-radius: inherit; transition: width .2s ease; }
+.progress-card { padding: 18px; border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: var(--surface); }
+.progress-card header { display: grid; grid-template-columns: 1fr auto; margin-bottom: 14px; }
+.progress-card header span { grid-column: 1; color: var(--primary-text); font-size: .8rem; font-weight: 700; }
+.progress-card header strong { grid-column: 1; font-size: 1.13rem; }
+.progress-card header small { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--muted); font-size: .78rem; }
+.info-card { max-width: 740px; margin-top: 20px; padding: 16px; border-left: 3px solid var(--accent); background: var(--surface-soft); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.info-card p { color: var(--muted); margin-top: 4px; font-size: .85rem; }
+.training-plan-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+.training-plan-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.training-plan-header h2 { margin-top: 2px; font-size: clamp(1.4rem, 5vw, 1.9rem); }
+.training-objective { max-width: 760px; margin-top: 10px; color: var(--muted); line-height: 1.55; }
+.training-week-focus { display: grid; gap: 5px; margin-top: 18px; padding: 16px; border-left: 3px solid var(--primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--surface-soft); }
+.training-week-focus strong { font-size: 1.05rem; }
+.training-week-focus p { line-height: 1.45; }
+.training-week-focus span, .training-week-focus small { color: var(--muted); font-size: .84rem; }
+.training-workout-actions, .training-week-actions { display: grid; gap: 10px; margin-top: 16px; }
+.training-workout-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.training-week-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.training-workout-actions button, .training-week-actions button { width: 100%; }
+.training-criteria { margin-top: 16px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.training-criteria summary, .training-roadmap summary { cursor: pointer; padding: 14px 0; font-weight: 700; }
+.training-criteria dl { display: grid; gap: 12px; padding-bottom: 16px; }
+.training-criteria dl > div { display: grid; gap: 3px; }
+.training-criteria dt { color: var(--primary-text); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.training-criteria dd { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.training-roadmap { margin-top: 14px; padding: 0 18px; border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: var(--surface); }
+.training-roadmap ol { display: grid; gap: 10px; padding: 0 0 18px; list-style: none; }
+.training-roadmap li { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line-soft); border-radius: var(--radius-md); }
+.training-roadmap li.current { border-color: var(--accent); background: var(--surface-soft); }
+.training-roadmap li span { color: var(--primary-text); font-size: .78rem; font-weight: 700; }
+.training-roadmap li p { color: var(--muted); font-size: .84rem; line-height: 1.4; }
+.progress-plan-heading { margin-top: 28px; }

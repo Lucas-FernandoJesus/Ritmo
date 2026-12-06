@@ -255,42 +255,6 @@ As quatro novas coleções estão no JSON schemaVersion 1 como extensões opcion
 
 IDs estáveis, `createdAt`/`updatedAt` nas novas entidades e `planningRef` mantido após baixa permitem um futuro adaptador externo. Planos são pausados e transferências canceladas sem perder identidade. `financeSyncSnapshot` oferece um contrato tipado apenas das fontes locais, sem totais derivados. Não existe backend, transporte de rede, serviço escolhido, credencial, fila, reconciliação remota ou sincronização implementada. A futura política de conflitos/identificação de usuário depende de decisão específica.
 
-## Menu principal em tela cheia
-
-`MainMenu` reutiliza `navItems` do App: Hoje, Semana, Treinos, Registros, Financeiro, Progresso e Ajustes. Não inventa destinos Delivery/Planejamento; são funcionalidades dentro de Registros/Financeiro. Rodapé contém um único botão Menu; opções ficam somente no diálogo aberto, verticalmente, sem cards, indicadores ou ícones.
-
-Diálogo nativo `showModal()` ocupa a viewport por `100dvh`, respeita safe areas e possui rolagem vertical própria. Fundo fica inert e com overflow bloqueado. Ao abrir, foco vai à opção atual; o destino atual usa texto, peso e sublinhado discretos, além de cor. Teclado permanece no diálogo. X com `aria-label` e Esc fecham preservando a tela e retornando foco ao botão. Escolher um destino fecha, usa `navigateTab` existente e foca o conteúdo, sem reload. Ícones SVG são usados somente em Menu/X, decorativos para leitores de tela. Abertura usa 180 ms; reduced-motion remove a animação. Mobile/paisagem/tablet/desktop e claro/escuro foram verificados.
-
-## Skills e arquivos desta etapa
-
-As skills utilizadas e consultadas estão reunidas na [coleção local do projeto](../.agents/skills/README.md), com recursos completos, origem e integridade registradas no manifesto. Essa consolidação preserva as instalações globais e os workflows originais; não instala ferramentas de PDF, planilhas ou transcrição.
-
-`prompt-master` foi lida antes das alterações; por seu próprio escopo, esta implementação não foi substituída por um prompt. `ui-ux-pro-max` orientou React, formulários, foco, navegação, acessibilidade e revisão dos tokens. `frontend-design` orientou listas simples e separação de ferramentas, preservando a identidade. `playwright-cli` orientou validação com a suíte Playwright/Edge. `find-skills` orientou avaliar o catálogo: nenhuma capacidade adicional exigiu instalação, nem houve dependência nova. Orientações de PDF/planilhas foram consultadas para formatos e revisão; os workflows de artefatos isolados não substituem o gerador offline do aplicativo.
-
-Criados em `app-rotina`:
-
-- Domínio: `src/core/finance-schedule.ts`, `src/features/finance/finance-plans.ts`, `src/features/finance/finance-closing.ts`, `src/features/finance/finance-export.ts`.
-- Interface financeira em `src/features/finance/components/`: `FinanceAdvanced.tsx`, `FinanceSchedules.tsx`, `FinanceWealth.tsx`, `FinanceTools.tsx` e `finance-form-utils.ts`. Menu compartilhado em `src/components/MainMenu.tsx`.
-- Testes: `src/features/finance/finance-plans.test.ts`, `src/features/finance/finance-export.test.ts`, `e2e/finance-operations.e2e.ts`, `e2e/menu.e2e.ts`, `e2e/finance-pdf.e2e.ts`.
-
-Alterados: `src/App.tsx`, `src/core/types.ts`, `src/core/domain.ts`, `src/infrastructure/repository.ts`, `src/features/finance/finance.ts`, `src/features/finance/finance-analysis.ts`, `src/features/finance/components/FinanceView.tsx`, `FinanceForms.tsx`, `FinanceInsights.tsx`, `ProgressDashboard.tsx`, `src/index.css`, `src/infrastructure/repository-guards.test.ts`, `e2e/fixtures.ts`, `e2e/offline.e2e.ts`, `e2e/finance-intelligence.e2e.ts`, `README.md`, `docs/design-system/ritmo/MASTER.md` e este documento. MoneyInput/money.ts e dependências foram preservados.
-
-## Validação final
-
-| Verificação | Resultado |
-| --- | --- |
-| `npm run lint` | Sem erros ou avisos |
-| `npm run typecheck` | Aprovado, incluindo E2E |
-| `npm test` | **182 testes / 11 arquivos** |
-| `npm run test:e2e -- --config=playwright.edge.config.ts --workers=2` | **55 cenários** |
-| `npm run build` | Aprovado |
-| Console / warnings React | Sem ocorrências nos cenários |
-| Temas / responsividade / foco / teclado | Verificados |
-
-Total: **237 testes**, **34 unitários e 7 cenários de navegador novos** sobre a base 196. Nenhum teste anterior removido. Testes existentes foram adaptados à navegação modal e à versão final do IndexedDB. TDD teve falhas observadas antes do domínio, exportações e menu, e em proteções de precisão. A validação usa o Edge instalado, pois o Chromium padrão do Playwright não está instalado. Avisos NO_COLOR/FORCE_COLOR são do runner, não do aplicativo.
-
-Casos cobertos: quatro tipos recorrentes, semana/mês/ano, 31/02 e bissexto, pausa, confirmação simultânea idempotente, pagamento com data distinta, parcelas de centavos e soma exata, limites inválidos, posição patrimonial/transferências/reserva, metas brutas/líquidas no simulador, sem histórico/taxa zero/overflow, fechamento civil/parcial, migração 3/4 → 5, backups antigos/novos e refs adulteradas, restore e offline, CSV escaping/fórmulas, ZIP CRC/XML/números, PDF/paginação/acento/renderização, menu viewport/mobile/paisagem/temas/teclado/retorno de foco.
-
 ## Limitações reais
 
 - Não há sincronização externa, conta de usuário, saldo bancário automático, cotações, juros, renegociação ou pagamento parcial. A estrutura está preparada para um adaptador futuro, sem serviço escolhido.

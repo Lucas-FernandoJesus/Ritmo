@@ -36,7 +36,7 @@ function createWorker(options: { assetFailure?: boolean; responseOk?: boolean; b
       'src/features/progress/components/ProgressView.tsx': { file: 'assets/ProgressView-lazy.js', isDynamicEntry: true },
     }),
   }
-  const cssResponse = { ok: true, text: async () => '.page{background:url(./lacquered-desk-header.webp)}body{background:url(./ebony-walnut-texture.webp)}' }
+  const cssResponse = { ok: true, text: async () => '.page{background:url(./header-background.webp)}body{background:url(./page-texture.webp)}' }
   const fetchMock = vi.fn(async (url: string | { url: string }) => {
     if (options.offline) throw new Error('sem conexão')
     if (typeof url === 'string' && url.endsWith('/asset-manifest.json')) return assetManifest
@@ -67,7 +67,7 @@ describe('shell offline', () => {
     let pending: Promise<unknown> | undefined
     handlers.get('install')?.({ waitUntil: (promise: Promise<unknown>) => { pending = promise } })
     await pending
-    expect(cache.addAll).toHaveBeenCalledWith(expect.arrayContaining(['https://ritmo.local/assets/app.js', 'https://ritmo.local/assets/app.css', 'https://ritmo.local/assets/ProgressView-lazy.js', 'https://ritmo.local/assets/lacquered-desk-header.webp', 'https://ritmo.local/assets/ebony-walnut-texture.webp', 'https://ritmo.local/manifest.webmanifest', 'https://ritmo.local/icon-ebony-192.png']))
+    expect(cache.addAll).toHaveBeenCalledWith(expect.arrayContaining(['https://ritmo.local/assets/app.js', 'https://ritmo.local/assets/app.css', 'https://ritmo.local/assets/ProgressView-lazy.js', 'https://ritmo.local/assets/header-background.webp', 'https://ritmo.local/assets/page-texture.webp', 'https://ritmo.local/manifest.webmanifest', 'https://ritmo.local/icon-192.png']))
     expect(cache.put).toHaveBeenCalledWith('https://ritmo.local/', expect.anything())
     expect(worker.skipWaiting).toHaveBeenCalledOnce()
   })
@@ -81,7 +81,7 @@ describe('shell offline', () => {
       'https://ritmo.local/app-rotina/assets/app.js',
       'https://ritmo.local/app-rotina/assets/app.css',
       'https://ritmo.local/app-rotina/assets/ProgressView-lazy.js',
-      'https://ritmo.local/app-rotina/assets/lacquered-desk-header.webp',
+      'https://ritmo.local/app-rotina/assets/header-background.webp',
       'https://ritmo.local/app-rotina/manifest.webmanifest',
     ]))
     expect(cache.put).toHaveBeenCalledWith('https://ritmo.local/app-rotina/', expect.anything())

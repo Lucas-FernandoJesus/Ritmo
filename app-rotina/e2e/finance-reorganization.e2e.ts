@@ -68,6 +68,25 @@ test('separa destinos financeiros e volta à visão geral sem recarregar', async
   }
 })
 
+test('abre cada parte do Financeiro pelo menu e sincroniza o atalho interno', async ({ page }) => {
+  await openAppOnTuesday(page)
+
+  for (const [destination, shortcut, region] of [
+    ['Análises financeiras', 'Análises', 'Análises financeiras'],
+    ['Planejamento financeiro', 'Planejamento', 'Planejamento financeiro'],
+    ['Patrimônio', 'Patrimônio', 'Patrimônio financeiro'],
+    ['Ferramentas financeiras', 'Ferramentas', 'Ferramentas financeiras'],
+  ] as const) {
+    await goToTab(page, destination)
+    await expect(page.getByRole('region', { name: region, exact: true })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Áreas do Financeiro' }).getByRole('button', { name: shortcut, exact: true })).toHaveAttribute('aria-current', 'page')
+  }
+
+  await page.getByRole('navigation', { name: 'Áreas do Financeiro' }).getByRole('button', { name: 'Planejamento', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir menu principal', exact: true }).click()
+  await expect(page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('button', { name: 'Planejamento financeiro', exact: true })).toHaveAttribute('aria-current', 'page')
+})
+
 test('persiste cada intenção na fonte canônica sem criar saída paralela', async ({ page }) => {
   await openAppOnTuesday(page)
   await goToTab(page, 'Financeiro')

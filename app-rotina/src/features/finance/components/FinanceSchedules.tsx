@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { expenseCategories } from '../../routine/data'
-import { formatMoney, paymentMethodLabel } from '../../../core/domain'
+import { formatMoney, paymentMethodLabel } from '../../../core/money'
 import { dateLabel } from '../finance-analysis'
 import { financialTypeLabels } from '../finance'
 import { anchoredMonth } from '../../../core/finance-schedule'

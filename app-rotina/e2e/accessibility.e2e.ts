@@ -9,7 +9,7 @@ test('controles das áreas têm nomes acessíveis e o conteúdo principal é alc
   await page.keyboard.press('Enter')
   await expect(page.locator('#main-content')).toBeFocused()
 
-  for (const tab of ['Hoje', 'Semana', 'Estudos', 'Treinos', 'Nutrição', 'Delivery', 'Financeiro', 'Progresso', 'Ajustes'] as const) {
+  for (const tab of ['Hoje', 'Semana', 'Treinos', 'Estudos', 'Delivery', 'Nutrição', 'Financeiro', 'Progresso', 'Análises financeiras', 'Planejamento financeiro', 'Plano alimentar', 'Plano de 30 dias', 'Patrimônio', 'Ferramentas financeiras', 'Ajustes'] as const) {
     if (tab !== 'Hoje') await goToTab(page, tab)
 
     const unnamedControls = await page.locator('button:visible, a[href]:visible').evaluateAll((elements) => elements.flatMap((element) => {

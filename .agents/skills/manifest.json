@@ -1,26 +1,7 @@
 {
   "schemaVersion": 1,
-  "purpose": "Colecao local de skills usadas ou consultadas no Ritmo; fontes originais preservadas",
+  "purpose": "Colecao local das skills efetivamente usadas no desenvolvimento do Ritmo; fontes originais preservadas",
   "skills": [
-    {
-      "name": "find-skills",
-      "path": "find-skills",
-      "entrypoint": "find-skills/SKILL.md",
-      "status": "aplicada",
-      "usage": "Avaliacao das capacidades instaladas",
-      "evidence": "docs/financeiro.md",
-      "origin": {
-        "kind": "installed-global-snapshot",
-        "location": ".agents/skills/find-skills"
-      },
-      "files": [
-        {
-          "path": "SKILL.md",
-          "sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
-          "bytes": 5472
-        }
-      ]
-    },
     {
       "name": "frontend-design",
       "path": "frontend-design",
@@ -35,48 +16,13 @@
       "files": [
         {
           "path": "LICENSE.txt",
-          "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549",
-          "bytes": 10351
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174
         },
         {
           "path": "SKILL.md",
-          "sha256": "b8009ae690dfa69edc7f08bb8715f32db8817112cfa4388741dbaf876c237df8",
-          "bytes": 9461
-        }
-      ]
-    },
-    {
-      "name": "pdf",
-      "path": "pdf",
-      "entrypoint": "pdf/SKILL.md",
-      "status": "consultada",
-      "usage": "Formatos e revisao visual de exportacoes",
-      "evidence": "docs/financeiro.md",
-      "origin": {
-        "kind": "openai-plugin-snapshot",
-        "plugin": "pdf",
-        "version": "26.909.11814"
-      },
-      "files": [
-        {
-          "path": "agents/openai.yaml",
-          "sha256": "5819dd168e544e3293d1501174130c56e139eb37c7d176884d8c6de4b9354f56",
-          "bytes": 302
-        },
-        {
-          "path": "assets/file-document.png",
-          "sha256": "bbb3c29874cb3bc706eef9ba4436c7ef8ef33462a173c4c3d4deeec774e4da79",
-          "bytes": 1550
-        },
-        {
-          "path": "container_tools/mark_artifact_operation_started.mjs",
-          "sha256": "968d66a7b491c7728f2ab009dcb54ac0025d6f474de6f3734f66b8809f6c18a8",
-          "bytes": 735
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "3cb7552d94f5d3c5216e80133b7471cd8780aad1633d41427406e304141e6869",
-          "bytes": 9516
+          "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+          "bytes": 9390
         }
       ]
     },
@@ -150,268 +96,6 @@
       ]
     },
     {
-      "name": "prompt-master",
-      "path": "prompt-master",
-      "entrypoint": "prompt-master/SKILL.md",
-      "status": "aplicada",
-      "usage": "Leitura obrigatoria; escopo de engenharia de prompts preservado",
-      "evidence": "docs/financeiro.md",
-      "origin": {
-        "kind": "installed-global-snapshot",
-        "location": ".agents/skills/prompt-master"
-      },
-      "files": [
-        {
-          "path": "LICENSE",
-          "sha256": "0e1cb4fc0f3b84b7e0180246a2966cfedf5eaa84158d620f9bc0ceb8fa96431b",
-          "bytes": 1098
-        },
-        {
-          "path": "README.md",
-          "sha256": "5dd85ff95527fd1e566a49c488e0d5118cb003a8fb7354ed196aa7163d407b2d",
-          "bytes": 22701
-        },
-        {
-          "path": "references/patterns.md",
-          "sha256": "1ff8784bea22e4d583061f624df81f273db7431934dc8c2d41d434401f3ce919",
-          "bytes": 6194
-        },
-        {
-          "path": "references/templates.md",
-          "sha256": "98afecf29e9e96278de50f9df70bef39ce9ccd71efece1fb72357daf0884fe37",
-          "bytes": 16882
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "f38ec239af316a6129be35281973b69996b2deff07c74f3750ed218130232fa6",
-          "bytes": 32634
-        }
-      ]
-    },
-    {
-      "name": "skill-creator",
-      "path": "skill-creator",
-      "entrypoint": "skill-creator/SKILL.md",
-      "status": "aplicada-nesta-etapa",
-      "usage": "Formato e validacao da colecao local",
-      "evidence": ".agents/skills/README.md",
-      "origin": {
-        "kind": "codex-system-snapshot",
-        "location": ".codex/skills/.system/skill-creator"
-      },
-      "files": [
-        {
-          "path": "agents/openai.yaml",
-          "sha256": "b750627cdd588fdbb5b46e854d3384d1a504fad3b8ed73ca5d7ead3804df78b6",
-          "bytes": 188
-        },
-        {
-          "path": "assets/skill-creator-small.svg",
-          "sha256": "edb19a0c59f9a1b5253b9af6d2f9f03cac27b2fe6a0275ebccbbdbff07891a1a",
-          "bytes": 1322
-        },
-        {
-          "path": "assets/skill-creator.png",
-          "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
-          "bytes": 1563
-        },
-        {
-          "path": "license.txt",
-          "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
-          "bytes": 11560
-        },
-        {
-          "path": "references/openai_yaml.md",
-          "sha256": "7039d465b05342cbacf861f08d20192ab1eeee112bc5d8ff0fb66234756887a9",
-          "bytes": 2405
-        },
-        {
-          "path": "scripts/generate_openai_yaml.py",
-          "sha256": "30c73f1ea7d47dbab2b231bb92c5bf9026f1ad14ba8e3b3a4a544092c4d24ebe",
-          "bytes": 6900
-        },
-        {
-          "path": "scripts/init_skill.py",
-          "sha256": "74dfa9361a93bee6932d6cbb332ed19ac26a27ba3800e69fb07ba7512c1025f9",
-          "bytes": 10622
-        },
-        {
-          "path": "scripts/quick_validate.py",
-          "sha256": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806",
-          "bytes": 4376
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288",
-          "bytes": 15540
-        }
-      ]
-    },
-    {
-      "name": "skill-installer",
-      "path": "skill-installer",
-      "entrypoint": "skill-installer/SKILL.md",
-      "status": "aplicada-nesta-instalacao",
-      "usage": "Instalacao local de youtube-transcript-skill a partir do GitHub",
-      "evidence": ".agents/skills/README.md",
-      "origin": {
-        "kind": "codex-system-snapshot",
-        "location": ".codex/skills/.system/skill-installer"
-      },
-      "files": [
-        {
-          "path": "agents/openai.yaml",
-          "sha256": "bd64b4d6893138706b3e3540f266ab809ccdcd08375652ae9f9d1e029fe50d02",
-          "bytes": 226
-        },
-        {
-          "path": "assets/skill-installer-small.svg",
-          "sha256": "099e5a4b5e5f0f918a8de0d2059f0a86211da623dbb75f86f13dc9f7c08c778d",
-          "bytes": 926
-        },
-        {
-          "path": "assets/skill-installer.png",
-          "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605",
-          "bytes": 1086
-        },
-        {
-          "path": "LICENSE.txt",
-          "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
-          "bytes": 11560
-        },
-        {
-          "path": "scripts/github_utils.py",
-          "sha256": "2f9702afb9f0da740181fa4a3214f663e460f80cd5cea2e7dcaab00ad269082e",
-          "bytes": 680
-        },
-        {
-          "path": "scripts/install-skill-from-github.py",
-          "sha256": "110cc7e4e395c2c9ba070d47db7d21be5164591c35015ae364fc9c9905b08de8",
-          "bytes": 12272
-        },
-        {
-          "path": "scripts/list-skills.py",
-          "sha256": "2cd6eecbaf9be7c86e80a14d7042f95d6abb83b6baee5f17dd075fa7a71c83de",
-          "bytes": 3054
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "2892d8b2fb11631132118f340aed80ae17e59d5a571fc2c4f4a4a7e73f139d52",
-          "bytes": 3425
-        }
-      ]
-    },
-    {
-      "name": "spreadsheets",
-      "path": "spreadsheets",
-      "entrypoint": "spreadsheets/SKILL.md",
-      "status": "consultada",
-      "usage": "Formatos e revisao de planilhas",
-      "evidence": "docs/financeiro.md",
-      "origin": {
-        "kind": "openai-plugin-snapshot",
-        "plugin": "spreadsheets",
-        "version": "26.909.11814"
-      },
-      "files": [
-        {
-          "path": "agents/openai.yaml",
-          "sha256": "18eb739db3a18e7d1bbd2c17b6884eff011f9b07814ab23216aba926b4de9cd7",
-          "bytes": 371
-        },
-        {
-          "path": "artifact_tool_docs/API_QUICK_START.md",
-          "sha256": "313e2256d212671638006006926bd80474ba04c9347d2caff7f575e9ea958ab2",
-          "bytes": 26274
-        },
-        {
-          "path": "artifact_tool_docs/DATA_TABLES.md",
-          "sha256": "627423c5c263a0df909c3f7b2253098d80a2c10f068c0756a828d68509d3021e",
-          "bytes": 3649
-        },
-        {
-          "path": "artifact_tool_docs/SPARKLINES.md",
-          "sha256": "284d40cb8624604c638bd3131b004db73fc193bce421e0a085959e0ea6f1afef",
-          "bytes": 1702
-        },
-        {
-          "path": "assets/file-spreadsheet.png",
-          "sha256": "3a1c5e6c52a1877942b8ef8654247fbe1c4a82f6df8ef464dc99983fc72cd6fb",
-          "bytes": 11988
-        },
-        {
-          "path": "container_tools/mark_artifact_operation_started.mjs",
-          "sha256": "fd95cb9918e52bbc2323ed1854fdc7510361f66cbe50446f6fcf0b9b21fa1ded",
-          "bytes": 765
-        },
-        {
-          "path": "domain_guidance/financial_models.md",
-          "sha256": "fb53fa81fd0b6acfa9fdfc3946af1f95312bd02c3367caae51f28bf68ca6bba6",
-          "bytes": 7043
-        },
-        {
-          "path": "domain_guidance/healthcare.md",
-          "sha256": "8edae030b3abb0ef178f5a38691f64d7d9f4a462a70c0656ae8650605363f921",
-          "bytes": 4736
-        },
-        {
-          "path": "domain_guidance/marketing_advertising.md",
-          "sha256": "b2e087facba8e407fb5d47d55505ea544ca7c7ff5d402fd6a535093df740d086",
-          "bytes": 3950
-        },
-        {
-          "path": "domain_guidance/scientific_research.md",
-          "sha256": "bad46ddb8561c02b5460cd8dcb9bc9018b8b24df03a6688af7b9a3977b5b298c",
-          "bytes": 3725
-        },
-        {
-          "path": "features/charts.md",
-          "sha256": "a5bb73e5a3c0f7ec44cf0737d5dc25ae690e420a99d37e23cf8144d8316f56a3",
-          "bytes": 5870
-        },
-        {
-          "path": "references/image-references.md",
-          "sha256": "7fe546860468950ed80f428c79eea269383aa30f421b957546666ee15161e6b8",
-          "bytes": 1072
-        },
-        {
-          "path": "references/read_only_qna.md",
-          "sha256": "993fa777f0f3003c2a1c3b2021a1f9d78f7a177620603e47cc9cff097cf156fd",
-          "bytes": 1102
-        },
-        {
-          "path": "references/template-elicitation.md",
-          "sha256": "3f87388cf81f6cbc72949a6842b614bbc373238bf0f52f7d43d25e9b4dab757a",
-          "bytes": 1501
-        },
-        {
-          "path": "routing/google_sheets.md",
-          "sha256": "187712ad3479ce82f0333d0843cb18de929f4dc8eba44a08923f2cee787b39c1",
-          "bytes": 1470
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "8815ade7bd0544d1c03deefd2627c9b0ba888ddf24d13a2d0bb3490f0c5505be",
-          "bytes": 65182
-        },
-        {
-          "path": "style_guidelines.md",
-          "sha256": "a0e328147991a4acc3d867d8e10a0a6697373ff2fe43eefd41646c83b29ad630",
-          "bytes": 10165
-        },
-        {
-          "path": "workflows/create_workflows.md",
-          "sha256": "b24cbf85c4358c2269352bf44002ad5a1e24174983010a836f5ead6e6c0b3958",
-          "bytes": 1575
-        },
-        {
-          "path": "workflows/edit_workflows.md",
-          "sha256": "d195ef03edbb07036706659bfc899b97afd0aa6121f7d607c1d1e0cd8a47f8e8",
-          "bytes": 2505
-        }
-      ]
-    },
-    {
       "name": "ui-ux-pro-max",
       "path": "ui-ux-pro-max",
       "entrypoint": "ui-ux-pro-max/SKILL.md",
@@ -425,430 +109,368 @@
       "files": [
         {
           "path": "data/app-interface.csv",
-          "sha256": "f502a372b25ebd186dc850a77462b1a7c0a95c02595122cd6d55a629739073af",
-          "bytes": 11079
+          "sha256": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08",
+          "bytes": 11046
         },
         {
           "path": "data/catalog-summary.json",
-          "sha256": "804ceaa425ac951a2028fb1030ddd44d44f3c2ecccb1aa924f56b8fa6339e70e",
-          "bytes": 2470
+          "sha256": "6638da97231c07fb5cef3cd9d3ce483ca7b2f9748980f8c27490eb03968d8894",
+          "bytes": 2392
         },
         {
           "path": "data/charts.csv",
-          "sha256": "1fd649c00516a24b193940902548d2584381f1e3cfa048490c9f88cddcf65bb4",
-          "bytes": 23391
+          "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a",
+          "bytes": 23365
         },
         {
           "path": "data/colors.csv",
-          "sha256": "1c7527d81842b386fbb066376e1e449b05c4bb5db72e6842b51db752801b6fc0",
-          "bytes": 38133
+          "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c",
+          "bytes": 37940
         },
         {
           "path": "data/data-provenance.json",
-          "sha256": "f171af8a6981559f1feca34e65347515035dc6b983661e0ab1698078e12836d7",
-          "bytes": 38034
+          "sha256": "e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0",
+          "bytes": 36686
         },
         {
           "path": "data/google-font-licenses.json",
-          "sha256": "7c35e410dd8b5853ca86c3e0e3d3cfb73db1ffa3d9a2fa688c182bc44cd9a8d7",
-          "bytes": 453312
+          "sha256": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a",
+          "bytes": 433127
         },
         {
           "path": "data/google-fonts.csv",
-          "sha256": "d03194d2c35a2cdc4c6846ddde9beb54fdd1f81a3ddc80fead3c0ba2842b75fb",
-          "bytes": 749176
+          "sha256": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03",
+          "bytes": 747241
         },
         {
           "path": "data/icons.csv",
-          "sha256": "272ccf0eb60e50ba7af55de3ef5c195d92e1862d411b6cb80d81dec4fe56deee",
-          "bytes": 58051
+          "sha256": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc",
+          "bytes": 57945
         },
         {
           "path": "data/landing.csv",
-          "sha256": "9efd4568de12dc9e9e4c5b7c1743f3643243232d2dbb9257d30d88613d4bb8fc",
-          "bytes": 25484
+          "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0",
+          "bytes": 25449
         },
         {
           "path": "data/motion.csv",
-          "sha256": "854b30af6fdd40a735eeed077eabec3a6917923627220bc5062ea8a15165ef6b",
-          "bytes": 14697
+          "sha256": "381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb",
+          "bytes": 14679
         },
         {
           "path": "data/phosphor-icons-upstream.json",
-          "sha256": "81c37fb3583eb43a91e93f1a62c4da3b4ff089624c06bfe53950b8205b54974d",
-          "bytes": 856515
+          "sha256": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236",
+          "bytes": 823933
         },
         {
           "path": "data/products.csv",
-          "sha256": "c3ef558cf2987e145e90ab22ff71dbe769d38d2c83999bfd63d7dd58b477f73d",
-          "bytes": 75816
+          "sha256": "42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70",
+          "bytes": 75623
         },
         {
           "path": "data/react-performance.csv",
-          "sha256": "4dc9b897a2150a8f30b4ad18f67ebc62074d1706bde9849c189b7f511fb821d2",
-          "bytes": 15125
+          "sha256": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734",
+          "bytes": 15080
         },
         {
           "path": "data/stacks/angular.csv",
-          "sha256": "9fc11f2b1c9efe6aac4e0416f2a022389c1ee005551523fc6a776cd39494eb2c",
-          "bytes": 19914
+          "sha256": "704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553",
+          "bytes": 19863
         },
         {
           "path": "data/stacks/astro.csv",
-          "sha256": "85ddebda566b2814a6088140d06af2b729d582d5df73ba5f954a9009e17b3a5d",
-          "bytes": 14645
+          "sha256": "2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6",
+          "bytes": 14591
         },
         {
           "path": "data/stacks/avalonia.csv",
-          "sha256": "a7ea4a448bb26e50b8eb69f8c191ecb374aaa4ddea6b39deadf2ad5d482e71d9",
-          "bytes": 27384
+          "sha256": "442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258",
+          "bytes": 27327
         },
         {
           "path": "data/stacks/flutter.csv",
-          "sha256": "be5422f81892515ea4646460a7a77c95a4e22db0d112b05d5885757fd5c16016",
-          "bytes": 14245
+          "sha256": "64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0",
+          "bytes": 14192
         },
         {
           "path": "data/stacks/html-tailwind.csv",
-          "sha256": "4004df03af7cf4cdd635d7a2127f6da4f94f6718af6556bee6bc2a14e6093cb8",
-          "bytes": 16611
+          "sha256": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee",
+          "bytes": 16551
         },
         {
           "path": "data/stacks/javafx.csv",
-          "sha256": "f1d83197228e5265f80a8cb9598c03c76d4280bfb2804aca6eef841f5972b449",
-          "bytes": 33653
+          "sha256": "2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869",
+          "bytes": 33577
         },
         {
           "path": "data/stacks/jetpack-compose.csv",
-          "sha256": "3e39065aa4c08e88117905558979a6bad799f691f72dc570b82b6d206b627a1d",
-          "bytes": 12348
+          "sha256": "699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a",
+          "bytes": 12295
         },
         {
           "path": "data/stacks/laravel.csv",
-          "sha256": "2491ee000953ae99b929bcf9a3937672a8c4e0cc89d4737e12cb5fbe6d46d96d",
-          "bytes": 20214
+          "sha256": "854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9",
+          "bytes": 20163
         },
         {
           "path": "data/stacks/nextjs.csv",
-          "sha256": "ece292708d2d4d41aaa6f339640f4ffc1adf5d052a7d633cc0201d5a79307c37",
-          "bytes": 18749
+          "sha256": "ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4",
+          "bytes": 18687
         },
         {
           "path": "data/stacks/nuxt-ui.csv",
-          "sha256": "5b76f8506e34369d23ea70c79f96c6292db91d8c5df52cf6534c7b36b22a4127",
-          "bytes": 28777
+          "sha256": "fce682a338cfcdbf35d318d20e5befbe7b5d81b05abc37f87677a6d9cde84dc6",
+          "bytes": 28700
         },
         {
           "path": "data/stacks/nuxtjs.csv",
-          "sha256": "ebe9bfe54cb1ee6e26c6776d72fa2290e7ba289d116afd6857e4d68a21475bb4",
-          "bytes": 23082
+          "sha256": "3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176",
+          "bytes": 23014
         },
         {
           "path": "data/stacks/react-native.csv",
-          "sha256": "1f7c99ea422ecd84ba3b0df5920c25f315ca9f3a15cf862a9a7183ed50e9a5e9",
-          "bytes": 14101
+          "sha256": "ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5",
+          "bytes": 14049
         },
         {
           "path": "data/stacks/react.csv",
-          "sha256": "6a4cb8e26393afe21f5a5ec171c6ed1c9438b46a5330923cc3d83bc99406cee6",
-          "bytes": 21233
+          "sha256": "4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1",
+          "bytes": 21166
         },
         {
           "path": "data/stacks/shadcn.csv",
-          "sha256": "14d303b0adef425c388367e6825b92808cacbc0846e554889507c288b9e8e53d",
-          "bytes": 23253
+          "sha256": "e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51",
+          "bytes": 23184
         },
         {
           "path": "data/stacks/svelte.csv",
-          "sha256": "59af6ab78a0550313489441fffe17d7317de5a819aa992b1e2dca73ecb0a82d6",
-          "bytes": 15134
+          "sha256": "f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db",
+          "bytes": 15078
         },
         {
           "path": "data/stacks/swiftui.csv",
-          "sha256": "29b62817abfc03a0789180247ce98ac6fe00b7e54632c328c71af707e68d6915",
-          "bytes": 15374
+          "sha256": "bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623",
+          "bytes": 15323
         },
         {
           "path": "data/stacks/threejs.csv",
-          "sha256": "cb9f71f0aab510351adc0e67df84f00cb119f550ff70e08487b58c23ed6aff97",
-          "bytes": 46105
+          "sha256": "97542e0ba34915a0ff7578be20e1619495df47c95c8c1c39b83e3785e1de771f",
+          "bytes": 46051
         },
         {
           "path": "data/stacks/uno.csv",
-          "sha256": "a52939b4c3c0fa604ab91d32216b7dba28fcd7b4b03a2e7f46b79749e3241228",
-          "bytes": 30151
+          "sha256": "a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48",
+          "bytes": 30091
         },
         {
           "path": "data/stacks/uwp.csv",
-          "sha256": "ba334d0f2f478d73a7d80528b940f9e2f4ec6a8a7acafae92d69f0fb10837170",
-          "bytes": 24748
+          "sha256": "c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c",
+          "bytes": 24692
         },
         {
           "path": "data/stacks/vue.csv",
-          "sha256": "bb492b870b5bc7abff86dfebe73adad36c811a10907709f6a2da19c388f4edbf",
-          "bytes": 12863
+          "sha256": "b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95",
+          "bytes": 12813
         },
         {
           "path": "data/stacks/winui.csv",
-          "sha256": "0a2b7a991adc8f126a31a953b8ad211a8162889fcc4e66c1484328847b206849",
-          "bytes": 27950
+          "sha256": "e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85",
+          "bytes": 27890
         },
         {
           "path": "data/stacks/wpf.csv",
-          "sha256": "1b98ddc6354f7e3f05071679dae1c1f49dbda7639e48d5ceb2378e82cd3e2594",
-          "bytes": 24215
+          "sha256": "9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7",
+          "bytes": 24158
         },
         {
           "path": "data/styles.csv",
-          "sha256": "667595149f49cc894ac4b7b3468e7b9c6b0c2795ebea26dce20ca3f92044d517",
-          "bytes": 149567
+          "sha256": "a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7",
+          "bytes": 149478
         },
         {
           "path": "data/typography.csv",
-          "sha256": "5c32783790714baaa0f870131aacff021b865495008ed8ab65e7ddf894862581",
-          "bytes": 50072
+          "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8",
+          "bytes": 49997
         },
         {
           "path": "data/ui-reasoning.csv",
-          "sha256": "8c45627a7ac18cc57b8abe909d840aae3cf9a9f3ef15b8a6e1bf6c64fb02ed64",
-          "bytes": 77553
+          "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a",
+          "bytes": 77360
         },
         {
           "path": "data/ux-guidelines.csv",
-          "sha256": "0552e850d47fb5b5cf0b2e35784e1d44f6b2aea52c9255193f7eb2588c2c9f4b",
-          "bytes": 27636
+          "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5",
+          "bytes": 27516
         },
         {
           "path": "references/pro-rules.md",
-          "sha256": "b64961a5f324bf0c480dd06c6154787298c4baa6d07fdcd8dab1fee7058c09f8",
-          "bytes": 11026
+          "sha256": "d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23",
+          "bytes": 10909
         },
         {
           "path": "references/quick-reference.md",
-          "sha256": "b3ada267d3fa7c6237834683748bc0b486c7c15ebf6f0590ce38bf6b988595d5",
-          "bytes": 24782
+          "sha256": "0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876",
+          "bytes": 24526
         },
         {
           "path": "scripts/core.py",
-          "sha256": "9169fdda39bf41c5e528caf04a996f8c943bc8838062967c725fc39522760a4e",
-          "bytes": 42229
+          "sha256": "c3be4b23e7150e6b45095213158cfa3c8ad96502f01dde3f6ffff9de64a4f481",
+          "bytes": 41236
         },
         {
           "path": "scripts/design_system.py",
-          "sha256": "a8c6db4d9f1ead2383f744c7bf69b21e65d303d09d2987e524c3b6120ae8558a",
-          "bytes": 72580
+          "sha256": "6a94743c3362c9c7e6d1450b94f4014d9ea752e7b4e151f6f0bdb217e0544bf7",
+          "bytes": 70937
         },
         {
           "path": "scripts/reasoning_contract.py",
-          "sha256": "094c8d35e7e69b243f57c4be5d61096634f8e2144fa03afd2b18c5f97de1cffb",
-          "bytes": 5947
+          "sha256": "b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913",
+          "bytes": 5824
         },
         {
           "path": "scripts/search.py",
-          "sha256": "0e106775eed61e2954c0af41e9ed73b816c3bfbb2de936e07957907db846b7d6",
-          "bytes": 9550
+          "sha256": "d54e648fe0ec2932cac66684220cc17be4bd4b4eba1d23d3195d509d398db374",
+          "bytes": 9373
         },
         {
           "path": "scripts/tests/fixtures/catalogs/google-api.json",
-          "sha256": "503a0d00ebf5621b70a1035425701d7204f18998b8a983b8aaf53e69848fcc8c",
-          "bytes": 1115
+          "sha256": "22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176",
+          "bytes": 1079
         },
         {
           "path": "scripts/tests/fixtures/catalogs/google-catalog.json",
-          "sha256": "b83a59f0374fbb771b37288cacca3b9525a1c6c435c8b51f34da4e8f7315eb11",
-          "bytes": 1805
+          "sha256": "c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f",
+          "bytes": 1772
         },
         {
           "path": "scripts/tests/fixtures/catalogs/google-existing.csv",
-          "sha256": "a897ec8bdccd93f416ec51797e7bd58ecb7009d0fb74b3bca615b1a073b50435",
-          "bytes": 483
+          "sha256": "4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b",
+          "bytes": 480
         },
         {
           "path": "scripts/tests/fixtures/catalogs/google-metadata.json",
-          "sha256": "12b4a4c05fdb56fa720a01bd83abc3da4a7dde2295998cab59d73a47b9428c10",
-          "bytes": 345
+          "sha256": "30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba",
+          "bytes": 328
         },
         {
           "path": "scripts/tests/fixtures/catalogs/google-overrides.json",
-          "sha256": "507032ab4482cc5079e427280e904ee89c9f255a0474ff7d32947cc0d75bc541",
-          "bytes": 104
+          "sha256": "6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b",
+          "bytes": 97
         },
         {
           "path": "scripts/tests/fixtures/catalogs/icons-curated.csv",
-          "sha256": "e04ac4ef7d95a09276fec3311759206675609c1358300ea4e960214d6c1accfc",
-          "bytes": 499
+          "sha256": "68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d",
+          "bytes": 495
         },
         {
           "path": "scripts/tests/fixtures/catalogs/phosphor-core.json",
-          "sha256": "d22fc37d9e2f7db33ee6284590b87adc6664a251748d9ff9a0f9f78eaee5de33",
-          "bytes": 594
+          "sha256": "ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb",
+          "bytes": 571
         },
         {
           "path": "scripts/tests/fixtures/catalogs/phosphor-package.json",
-          "sha256": "186bfa5abdd5dd1f1629be711dcee8c95edb5c0bd3679c05ce84bd4e927bfde7",
-          "bytes": 383
+          "sha256": "500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475",
+          "bytes": 370
         },
         {
           "path": "scripts/tests/fixtures/catalogs/phosphor-react-exports.json",
-          "sha256": "2818efb3acdcfb68632b483928458f500c470bb70b53461f426101bd95b0fa10",
-          "bytes": 91
+          "sha256": "d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded",
+          "bytes": 87
         },
         {
           "path": "scripts/tests/fixtures/catalogs/phosphor-react-package.json",
-          "sha256": "c46b8f1a61cbf9211d1b3b6ae6dfd781533e7bbd6c9808cc90fa89d72de4911e",
-          "bytes": 86
+          "sha256": "1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec",
+          "bytes": 81
         },
         {
           "path": "scripts/tests/fixtures/relevance-baseline.json",
-          "sha256": "d08367ab2991264bc7e6312768019fd95bee8f2ce499e010bf7ee635278d6f1e",
-          "bytes": 92799
+          "sha256": "f28913c31b53948ddc62dd5479adf9f4c526b30fb2d3048b131807dd26d4d2a7",
+          "bytes": 89433
         },
         {
           "path": "scripts/tests/fixtures/relevance-cases.json",
-          "sha256": "9ebf970dd96c5ffb62e1c533f344362c7becf4c8773c2956554578986fb4ffb1",
-          "bytes": 36845
+          "sha256": "e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646",
+          "bytes": 36734
         },
         {
           "path": "scripts/tests/fixtures/relevance-thresholds.json",
-          "sha256": "5d7b073fb60ab439c00589692a2c7188ccac2fedc209d0c30b4d2c02296d50da",
-          "bytes": 5179
+          "sha256": "50ff56681a5f40e912e68ddf8ef7b3d7e8cf8a393246eeeed147b912f7f1da18",
+          "bytes": 5079
         },
         {
           "path": "scripts/tests/test_catalog_refresh.py",
-          "sha256": "8f006f97be04669a8c08aec20fcea3c02f54d0e047cbffb4f962b78d1f66a3f4",
-          "bytes": 19820
+          "sha256": "3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb",
+          "bytes": 19466
         },
         {
           "path": "scripts/tests/test_catalog_summary_line_endings.py",
-          "sha256": "273e1843cf64e129b7ca964b36c44bf7bb364d83e30d0a14e9522c3980264ad6",
-          "bytes": 3025
+          "sha256": "fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989",
+          "bytes": 2947
         },
         {
           "path": "scripts/tests/test_core.py",
-          "sha256": "2487a5d776ac2d8070d12686357124523dc0aec94d38acbfdd677e40c51a3857",
-          "bytes": 17023
+          "sha256": "3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118",
+          "bytes": 16680
         },
         {
           "path": "scripts/tests/test_core_data_quality.py",
-          "sha256": "c1e58089471d86667656c2453da49b4adcac1e81d6e84eaddcc4a39fde509ee8",
-          "bytes": 9152
+          "sha256": "3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5",
+          "bytes": 8954
         },
         {
           "path": "scripts/tests/test_data_contracts.py",
-          "sha256": "0dfa5544bd5a2bd06a93e9a027dd2bbae0ad6351c37e9b7fb64e5aea78d76aae",
-          "bytes": 19934
+          "sha256": "0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a",
+          "bytes": 19513
         },
         {
           "path": "scripts/tests/test_design_system_mode.py",
-          "sha256": "198de51e07523c08dce12cb52dde6b81c7339b2f3488494af5347a11770f6de9",
-          "bytes": 7879
+          "sha256": "517ba1ba6195c94811126d1162139c51aff77fc68c3e320c7bb6c1e89e76bc9b",
+          "bytes": 7690
         },
         {
           "path": "scripts/tests/test_design_system_stack.py",
-          "sha256": "0f9efc89b66a360933f0e748bbb0ff1a1845f74249632a29b50964825dbe3c6c",
-          "bytes": 2322
+          "sha256": "83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38",
+          "bytes": 2261
         },
         {
           "path": "scripts/tests/test_native_desktop_stack_freshness.py",
-          "sha256": "da93e8baa0b6ed7d5a298df33e30f144993ffd05ffa94085d30edcd0173bdaf5",
-          "bytes": 8346
+          "sha256": "904f90bc6d364763673fa6067d98a4227d535760fa8b6d26abe22208176997ca",
+          "bytes": 8170
         },
         {
           "path": "scripts/tests/test_relevance_evaluator.py",
-          "sha256": "b5aef6bbdefd7b72ca3d23f6331a13671cf40ecbe3fbb20cb735c201e78f8f5a",
-          "bytes": 8612
+          "sha256": "2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f",
+          "bytes": 8430
         },
         {
           "path": "scripts/tests/test_skill_script_paths.py",
-          "sha256": "e9ddd562c16d577675707d9534a01b5237b6a4960a5fffa15c920d9a5b2858e2",
-          "bytes": 4387
+          "sha256": "7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44",
+          "bytes": 4305
         },
         {
           "path": "scripts/tests/test_style_taxonomy.py",
-          "sha256": "1257b28c39f2173289214f9462b780cb296467ba93e382560d076a4792b0df90",
-          "bytes": 7600
+          "sha256": "cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011",
+          "bytes": 7425
         },
         {
           "path": "scripts/tests/test_text_layout_resilience.py",
-          "sha256": "da649f4c3e7ca751b8b5c76495c411f9efd137b78f17ca6e4ad35d831a8326b7",
-          "bytes": 5994
+          "sha256": "b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4",
+          "bytes": 5874
         },
         {
           "path": "scripts/tests/test_web_stack_freshness.py",
-          "sha256": "e35c8835c1c8bbef4c0996df749770ed4ba6598d85791cccfd04896d728bd5cd",
-          "bytes": 7878
+          "sha256": "74897571398585f27e2c35d09d81b0a531c8c774f4a2967e5e1b1d1b05a483d9",
+          "bytes": 7701
         },
         {
           "path": "scripts/validate_data.py",
-          "sha256": "0a40f854159a855133d08e73795abf94a8cb30f84c02f4d6e1d1c7a62225b2b6",
-          "bytes": 53325
+          "sha256": "a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8",
+          "bytes": 52230
         },
         {
           "path": "SKILL.md",
-          "sha256": "88aadd21220542083a455e373bd162ffe7843266a71f06f4d837bb3b34f9c9c7",
-          "bytes": 16183
-        }
-      ]
-    },
-    {
-      "name": "youtube-report",
-      "path": "youtube-report",
-      "entrypoint": "youtube-report/SKILL.md",
-      "status": "avaliada",
-      "usage": "Pesquisa; nao gera transcricao por si so",
-      "evidence": "docs/muay-thai/pesquisa-e-plano.md",
-      "origin": {
-        "kind": "installed-global-snapshot",
-        "location": ".agents/skills/youtube-report"
-      },
-      "files": [
-        {
-          "path": "SKILL.md",
-          "sha256": "110f883a63e2de76c6ac532105326d5d18be89519fee9c5884ee7b291d4e1e58",
-          "bytes": 3741
-        }
-      ]
-    },
-    {
-      "name": "youtube-research",
-      "path": "youtube-research",
-      "entrypoint": "youtube-research/SKILL.md",
-      "status": "aplicada",
-      "usage": "Pesquisa de videos do Muay Thai",
-      "evidence": "docs/muay-thai/pesquisa-e-plano.md",
-      "origin": {
-        "kind": "repository-local",
-        "location": ".agents/skills/youtube-research"
-      },
-      "files": [
-        {
-          "path": "SKILL.md",
-          "sha256": "ae0ae844d7d7d5aa1e3e3c97f746b1c387ea064fff4a236ece152ae5ae9c751d",
-          "bytes": 3182
-        }
-      ]
-    },
-    {
-      "name": "youtube-transcribe",
-      "path": "youtube-transcribe",
-      "entrypoint": "youtube-transcribe/SKILL.md",
-      "status": "avaliada",
-      "usage": "Fluxo API avaliado; legendas coletadas e ASR local testado como alternativa",
-      "evidence": "docs/muay-thai/pesquisa-e-plano.md",
-      "origin": {
-        "kind": "installed-global-snapshot",
-        "location": ".agents/skills/youtube-transcribe"
-      },
-      "files": [
-        {
-          "path": "scripts/transcribe.py",
-          "sha256": "2a09121b29aa5d193a7a157167e0af2c6b32c9355f2990a5cd81ab7da442e671",
-          "bytes": 21021
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "093872f9b061f99e8abb4f5ff7bba4057b7d45e9e984aa4d322f14f51c48185a",
-          "bytes": 3500
+          "sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
+          "bytes": 15969
         }
       ]
     },
@@ -865,19 +487,14 @@
       },
       "files": [
         {
-          "path": "SKILL.md",
-          "sha256": "7e11f3d4cbdfd5c4ecc8b77579aaaefe0ce1245f054a7951a0264c1d461dc199",
-          "bytes": 3946
-        },
-        {
           "path": "agents/openai.yaml",
-          "sha256": "8b69b8a4f8fca2eef91d93048970317c2ec8682378a3c038e8a5560dedb6021a",
-          "bytes": 252
+          "sha256": "62930d78bbff0ac55587ec50d792373a0a73b20da8598cda8427d591eac51258",
+          "bytes": 251
         },
         {
           "path": "references/avaliacao.md",
-          "sha256": "d22d5a7ec4ec29ff2e8cb49cb90e809ad294a47b1c1ae399561e2fbe58cc9b95",
-          "bytes": 2082
+          "sha256": "b8b407c7453a9c5869216896f1b44bdafbebada503d7a516e00301c83fdb778b",
+          "bytes": 2061
         },
         {
           "path": "references/fundamentos.md",
@@ -886,8 +503,13 @@
         },
         {
           "path": "references/ritmo.md",
-          "sha256": "1c4b971f22fdba0ebf0c67e8b63cf9159fb01b0587ad4dfcc943d1b986956194",
-          "bytes": 2388
+          "sha256": "27e79c4cc8439ea91eb57ae4b132c56009025dc43f6c5036fdafeb64d6271399",
+          "bytes": 2379
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "45a5d318470b8b5b564f46ea9ba302b31139a337a99e8fc584289413f87e7cf2",
+          "bytes": 3943
         }
       ]
     },
@@ -897,17 +519,12 @@
       "entrypoint": "nutricionista-ritmo/SKILL.md",
       "status": "criada-localmente",
       "usage": "Educacao alimentar e planejamento integrado a rotina, treino e orcamento",
-      "evidence": "docs/nutricao/prompt-nutricionista-skill.md",
+      "evidence": "app-rotina/src/features/nutrition",
       "origin": {
         "kind": "repository-local",
         "location": ".agents/skills/nutricionista-ritmo"
       },
       "files": [
-        {
-          "path": "SKILL.md",
-          "sha256": "adc9207c223c186f3c83279ea326b0ebb14355c4b80b5875d15dcdfe7153582c",
-          "bytes": 5124
-        },
         {
           "path": "agents/openai.yaml",
           "sha256": "e5f24fc4361625264a4b803d1d5c529d2febfc2443c5c9a38754910bc7c0324e",
@@ -922,36 +539,12 @@
           "path": "references/ritmo.md",
           "sha256": "e01eafda48a11c2ee66eb72e72d734b05f1c21c2decf666f7718d100c35d1067",
           "bytes": 2302
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "adc9207c223c186f3c83279ea326b0ebb14355c4b80b5875d15dcdfe7153582c",
+          "bytes": 5124
         }
-      ]
-    },
-    {
-      "name": "youtube-transcript-skill",
-      "path": "youtube-transcript-skill",
-      "entrypoint": "youtube-transcript-skill/SKILL.md",
-      "status": "instalada",
-      "usage": "Transcricao local com Whisper e extracao de fotogramas de videos",
-      "evidence": "docs/muay-thai/pesquisa-e-plano.md",
-      "origin": {
-        "kind": "github-repository",
-        "location": "https://github.com/w-avw/youtube-transcript-skill",
-        "ref": "main"
-      },
-      "files": [
-        { "path": ".gitattributes", "sha256": "7c69f8cc4b5a26b15a531807f907504fbc0655a83364c39a442f4a114b557e0e", "bytes": 128 },
-        { "path": ".gitignore", "sha256": "f3e47a4dfdf4bb1d1969b996cfcb12c5c85173b265d314ab400c9290a457a608", "bytes": 173 },
-        { "path": "LICENSE", "sha256": "5a279daf12e56918b516a28a39fe1c575cb1f4d69ab5c46af003599a39707502", "bytes": 1071 },
-        { "path": "README.md", "sha256": "e04ca0c7152f74ba0dff8fc83b1306fcd61ee8723c34b8ee4162921060ad1b07", "bytes": 7461 },
-        { "path": "SKILL.md", "sha256": "8a54bba5dd5122fd3a945cda9ad4aba3ce2a19bedc65f3c91521cc44d48ab99a", "bytes": 9248 },
-        { "path": ".github/topics.txt", "sha256": "3fedb95f644728bc238f54313b52c0b05611e6c23c427deaa6eebcb5286bb283", "bytes": 1196 },
-        { "path": "assets/icon-128.png", "sha256": "271ca571f29e5b63176137bf613add808a0d00bd5fd66b0a80d7fe4bb555b6db", "bytes": 6518 },
-        { "path": "assets/icon-256.png", "sha256": "0a27528b57786d6d2b3e28e389a32095b2ffd073da63e51f0d665efe98dd5b4f", "bytes": 16047 },
-        { "path": "assets/icon-48.png", "sha256": "05d01db54b33bca24b00d825b17ca6df580da7fdb42f280379db4df60e7f7bf8", "bytes": 1944 },
-        { "path": "assets/icon-tamanos.png", "sha256": "2e0f5fca158989e94a364a45ed00f8fddb1b8c3263df9f5b8b4443b597e609d8", "bytes": 70816 },
-        { "path": "assets/icon.png", "sha256": "257cfa8cfbfcfe291aa7abe2dcf607cb6af24e597fb9e0b90917c5a590d3af8a", "bytes": 50811 },
-        { "path": "assets/icon.svg", "sha256": "fa0930380b83fb14824b672f4bf7e0035d065779cc5d6c934e41d212a01c9b83", "bytes": 2513 },
-        { "path": "references/trampas-medidas.md", "sha256": "8e44419a583efa96205bd34d693f826ac5bc2bb33836463d6425d7d198f46820", "bytes": 4673 },
-        { "path": "scripts/ver_video.py", "sha256": "3f0920bd0947fb1ac154d13be86cb691c320f05378276a25d080cf580d016ba3", "bytes": 12634 }
       ]
     }
   ]

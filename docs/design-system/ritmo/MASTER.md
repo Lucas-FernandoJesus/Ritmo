@@ -26,7 +26,7 @@ Existem somente os modos Claro e Escuro. Instalações novas começam no Claro; 
 - Campos: rótulo persistente, controle mínimo de 48 px, erro contextual e foco visível.
 - Estados: texto e forma para concluído, em aberto e impedido; nenhuma cor classifica Normal, Reduzido e Mínimo como mérito.
 - Movimento: feedback de 160–220 ms para ação do usuário; respeitar `prefers-reduced-motion`.
-- Navegação: o botão Menu fica no cabeçalho no celular e flutua no desktop. Ele abre um diálogo modal de tela inteira com três grupos de destinos — Rotina, Saúde e Trabalho e dinheiro —, Ajustes global e ações rápidas para Entrada e Saída. Cada área tem navegação local com seus destinos. Fechar por X ou Esc preserva a tela e retorna o foco; escolher uma opção fecha e direciona o foco ao conteúdo. Safe areas, rolagem local e bloqueio do fundo valem do mobile ao desktop. Largura de leitura limitada em telas maiores.
+- Navegação: o botão Menu fica no cabeçalho no celular e flutua no desktop. Ele abre um diálogo modal de tela inteira com quatro grupos de destinos por nível de uso — Dia a dia, Acompanhar, Planejar e Avançado —, Ajustes global e ações rápidas para Entrada e Saída. O menu abre no topo e só rola o necessário para mostrar o destino atual. Cada grupo tem navegação local com seus destinos; no celular ela ocupa uma linha rolável ao lado do nome do grupo. Fechar por X ou Esc preserva a tela e retorna o foco; escolher uma opção fecha e direciona o foco ao conteúdo. Safe areas, rolagem local e bloqueio do fundo valem do mobile ao desktop. Largura de leitura limitada em telas maiores.
 - Orientações da rotina: a área de título e horário abre um diálogo nativo em formato de folha inferior para atividades gerais; concluir e pular permanecem botões independentes. O diálogo traz instruções em sequência, cuidados e fechamento visível, com foco contido e tecla Escape. Fortalecimento e Muay Thai abrem telas próprias da semana atual, com retorno previsível, instruções offline e links externos por movimento.
 
 ## Composição
@@ -37,7 +37,7 @@ cabeçalho branco e baixo no Claro — data / título
 seletor de ritmo — três opções equivalentes
 painel de foco — próxima ação e horário
 linha do tempo — três próximos itens; expansão explícita para o dia inteiro
-navegação — botão Menu; três áreas no diálogo e destinos locais na tela
+navegação — botão Menu; quatro níveis no diálogo e destinos locais na tela
 ```
 
 As demais telas repetem o cabeçalho sem ampliar a altura. Semana favorece orientação, oferece busca textual por título ou categoria e reúne os checklists de preparo do fim de semana. Treinos reúne as sessões e a semana do plano. Estudos e Delivery têm entradas diretas em áreas diferentes; Delivery encaminha despesas ao Financeiro. Progresso usa marcos neutros e mantém o plano inicial de 30 dias separado do Dashboard. Ajustes agrupa controles e um lembrete local com limitação operacional explícita. Nos modos Claro e Escuro, cards e cabeçalhos preservam contraste mínimo de 4.5:1 para texto normal.
@@ -48,6 +48,6 @@ Planejamento financeiro usa listas de metas e orçamentos em duas colunas, empil
 
 ## Revisão da direção
 
-A pesquisa da UI/UX Pro Max orienta os critérios de contraste, alvos de toque, foco, responsividade e redução de movimento. A prévia [Azul claro](./previa-paletas-2.png) orienta a proporção de cor do modo Claro: muita área clara, texto escuro e poucos pontos de azul forte. A miniatura ilustra a linguagem visual, não o conteúdo literal da tela Hoje.
+A pesquisa da UI/UX Pro Max orienta os critérios de contraste, alvos de toque, foco, responsividade e redução de movimento. A prévia [Azul claro](./previa-azul-claro.png) orienta a proporção de cor do modo Claro: muita área clara, texto escuro e poucos pontos de azul forte. A miniatura ilustra a linguagem visual, não o conteúdo literal da tela Hoje.
 
 Planejar próximos passos reúne recorrências/parcelas, patrimônio, fechamento, simulação e exportações em seções selecionáveis. Planejamento não confirmado permanece explicitamente separado de valores realizados. Todos os inputs monetários usam MoneyInput. Transferências e saldos iniciais não usam cores ou rótulos de receita/despesa.

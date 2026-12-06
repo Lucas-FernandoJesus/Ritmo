@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { defaultSettings, MAX_BACKUP_BYTES } from '../../core/domain'
+import { defaultSettings } from '../../core/settings'
+import { MAX_BACKUP_BYTES } from '../../core/validation'
 import type { BackupData } from '../../core/types'
 import { createRestorableBackupBlob } from './backup-file'
 

@@ -1,4 +1,15 @@
-import { formatMoney } from './domain'
+import type { PaymentMethod } from './types'
+
+export const paymentMethods = ['credito', 'debito', 'alimentacao'] as const satisfies readonly PaymentMethod[]
+export const paymentMethodLabels: Record<PaymentMethod, string> = { credito: 'Cartão de crédito', debito: 'Débito', alimentacao: 'Alimentação' }
+
+export function formatMoney(value: number | null): string {
+  return value == null || !Number.isFinite(value) ? '—' : value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+export function paymentMethodLabel(value?: PaymentMethod): string {
+  return value ? paymentMethodLabels[value] : 'Sem informação'
+}
 
 export function sumMoney(values: readonly (number | null)[]): number | null {
   let cents = 0

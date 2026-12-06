@@ -1,4 +1,5 @@
-import { isLocalDate, isValidInstallmentPlan, isValidRecurringPlan } from '../../core/domain'
+import { isLocalDate } from '../../core/dates'
+import { isValidInstallmentPlan, isValidRecurringPlan } from '../../core/validation'
 import { anchoredMonth, occurrenceId, recurringDate } from '../../core/finance-schedule'
 import { moneyRatio, subtractMoney, sumMoney } from '../../core/money'
 import type { FinancialMovement } from './finance'

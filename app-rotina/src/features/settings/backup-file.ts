@@ -1,4 +1,4 @@
-import { MAX_BACKUP_BYTES } from '../../core/domain'
+import { MAX_BACKUP_BYTES } from '../../core/validation'
 import type { BackupData } from '../../core/types'
 
 export function createRestorableBackupBlob(data: BackupData): Blob {

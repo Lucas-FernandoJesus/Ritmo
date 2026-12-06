@@ -49,9 +49,18 @@ test('fecha o dia com todas as obrigatórias, ignora opcionais e reage a uma ati
   await expect(weekly).toContainText('Dia concluído')
 
   await goToTab(page, 'Progresso')
-  const preservedProgress = page.getByRole('region', { name: 'Progresso semanal e plano de 30 dias' })
-  await expect(preservedProgress.getByRole('region', { name: 'Progresso desta semana' })).toContainText('Até hoje: 1 de 5 dias concluídos')
-  await expect(preservedProgress.getByText('0 de 19 passos registrados', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Progresso desta semana' })).toContainText('Até hoje: 1 de 5 dias concluídos')
+  await expect(page.getByText('0 de 19 passos registrados', { exact: true })).toHaveCount(0)
+
+  await goToTab(page, 'Plano de 30 dias')
+  await expect(page.getByRole('heading', { name: 'Plano inicial de 30 dias', exact: true })).toBeVisible()
+  await expect(page.getByText('0 de 19 passos registrados', { exact: true })).toBeVisible()
+  await page.getByRole('checkbox').first().click()
+  await expect(page.getByRole('checkbox').first()).toBeChecked()
+  await expect(page.getByText('1 de 19 passos registrados', { exact: true })).toBeVisible()
+  await page.reload()
+  await goToTab(page, 'Plano de 30 dias')
+  await expect(page.getByText('1 de 19 passos registrados', { exact: true })).toBeVisible()
 })
 
 test('preserva snapshots passados quando o modo atual muda', async ({ page }) => {

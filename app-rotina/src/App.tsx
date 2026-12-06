@@ -3,35 +3,43 @@ import { routineItems } from './features/routine/data'
 import { TodayView } from './features/routine/components/TodayView'
 import { WeekView } from './features/routine/components/WeekView'
 import { ActivityDetailsDialog, type ActivitySelection } from './features/routine/components/ActivityDetailsDialog'
-import { createDailyPlanSnapshot, defaultSettings, filterRoutineForDay, findLinkedActivityId, localDateKey, rideSafetyForDate, summarizeDailyProgress, summarizeWeeklyProgress, upgradeAppearance, weekBounds } from './core/domain'
-import { applyDocumentTheme, deviceTheme, effectiveTheme, type AppearanceFeedback, type EffectiveTheme } from './features/settings/theme'
+import { prepareWeekSnapshots } from './features/routine/week-snapshots'
+import { createDailyPlanSnapshot, filterRoutineForDay, findLinkedActivityId, summarizeDailyProgress, summarizeWeeklyProgress } from './core/routine'
+import { defaultSettings, upgradeAppearance } from './core/settings'
+import { localDateKey } from './core/dates'
+import { rideSafetyForDate } from './core/delivery'
+import { applyDocumentTheme, deviceTheme, effectiveTheme } from './features/settings/theme'
+import { useAppearance } from './features/settings/useAppearance'
 import { useDailyReminder } from './features/settings/useDailyReminder'
 import type { FinanceRegistrationRequest } from './features/finance/components/FinanceView'
 import type { DeliverySelection } from './features/records/components/RecordsView'
 import { MainMenu } from './components/MainMenu'
 import { AreaNavigation } from './features/navigation/components/AreaNavigation'
-import { areas, settingsDestination, type Destination } from './features/navigation/areas'
+import { areas, financeAreaFor, financeDestinations, settingsDestination, type Destination } from './features/navigation/areas'
 import { useFinanceState } from './features/finance/useFinanceState'
+import { useNutritionState } from './features/nutrition/useNutritionState'
 import { repository } from './infrastructure/repository'
 import { loadAppData } from './infrastructure/load-app-data'
+import { useDeviceStatus } from './infrastructure/useDeviceStatus'
 import { clampTrainingWeek } from './features/training/training-plan'
-import type { TrainingSelection } from './features/training/components/TrainingViews'
+import { useWorkoutNavigation, workoutFromUrl } from './features/training/useWorkoutNavigation'
 import type { MuayPracticeId, MuayProgressStatus } from './features/training/muay-exercises'
-import type { AppSettings, BodyMeasurement, DailyCheckIn, DailyCompletion, DailyPlanSnapshot, DailyProgressSummary, DeliveryShift, Expense, MealLog, RoutineItem, RoutineMode, StoragePersistence, StudyLog, ThirtyDayProgress } from './core/types'
+import type { AppSettings, DailyCheckIn, DailyCompletion, DailyPlanSnapshot, DailyProgressSummary, DeliveryShift, Expense, RoutineItem, RoutineMode, StudyLog, ThirtyDayProgress } from './core/types'
 
 const FinanceView = lazy(() => import('./features/finance/components/FinanceView').then((module) => ({ default: module.FinanceView })))
 const ProgressView = lazy(() => import('./features/progress/components/ProgressView').then((module) => ({ default: module.ProgressView })))
+const ThirtyDayPlanView = lazy(() => import('./features/progress/components/ThirtyDayPlanView').then((module) => ({ default: module.ThirtyDayPlanView })))
 const SettingsView = lazy(() => import('./features/settings/components/SettingsView').then((module) => ({ default: module.SettingsView })))
 const RecordsView = lazy(() => import('./features/records/components/RecordsView').then((module) => ({ default: module.RecordsView })))
 const TrainingHubView = lazy(() => import('./features/training/components/TrainingViews').then((module) => ({ default: module.TrainingHubView })))
 const TrainingWorkoutView = lazy(() => import('./features/training/components/TrainingViews').then((module) => ({ default: module.TrainingWorkoutView })))
 const MuayWorkoutView = lazy(() => import('./features/training/components/TrainingViews').then((module) => ({ default: module.MuayWorkoutView })))
 const NutritionView = lazy(() => import('./features/nutrition/components/NutritionView').then((module) => ({ default: module.NutritionView })))
+const NutritionPlanView = lazy(() => import('./features/nutrition/components/NutritionPlanView').then((module) => ({ default: module.NutritionPlanView })))
 
 type Tab = Destination
 type QuickAction = 'income' | 'expense'
 type LinkableRecord = { kind: 'study', area: StudyLog['area'] } | { kind: 'delivery', startTime: string, endTime: string } | { kind: 'expense' }
-
 
 const quickActions: { id: QuickAction; label: string }[] = [
   { id: 'income', label: 'Entrada' },
@@ -39,33 +47,11 @@ const quickActions: { id: QuickAction; label: string }[] = [
 ]
 
 const readableError = (error: unknown, fallback: string) => error instanceof Error ? error.message : fallback
-const workoutFromUrl = (): TrainingSelection | null => {
-  const value = new URLSearchParams(window.location.search).get('treino')
-  return value === 'A' || value === 'B' || value === 'muay-mon' || value === 'muay-fri' ? value : null
-}
 
-function weekDateKeys(localDate: string): string[] {
-  const { weekStart } = weekBounds(localDate)
-  const start = new Date(`${weekStart}T12:00:00`)
-  return Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(start)
-    date.setDate(start.getDate() + index)
-    return localDateKey(date)
-  })
+function focusContent() {
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  document.getElementById('main-content')?.focus({ preventScroll: true })
 }
-
-function prepareWeekSnapshots(existing: DailyPlanSnapshot[], localDate: string, mode: RoutineMode, settings: AppSettings, replaceFrom?: string) {
-  const byDate = new Map(existing.map((snapshot) => [snapshot.localDate, snapshot]))
-  const changed: DailyPlanSnapshot[] = []
-  for (const date of weekDateKeys(localDate)) {
-    if (byDate.has(date) && (!replaceFrom || date < replaceFrom)) continue
-    const snapshot = createDailyPlanSnapshot(date, mode, routineItems, settings)
-    byDate.set(date, snapshot)
-    changed.push(snapshot)
-  }
-  return { all: [...byDate.values()], changed }
-}
-
 
 function App() {
   useDailyReminder()
@@ -73,13 +59,12 @@ function App() {
   const dateKey = localDateKey(now)
   const [tab, setTab] = useState<Tab>(() => workoutFromUrl() ? 'treinos' : 'hoje')
   const [selectedWeekDay, setSelectedWeekDay] = useState(() => new Date().getDay())
-  const [trainingSelection, setTrainingSelection] = useState<TrainingSelection | null>(workoutFromUrl)
+  const { trainingSelection, openWorkout, closeWorkout, clearWorkout } = useWorkoutNavigation(focusContent)
   const [detailActivity, setDetailActivity] = useState<ActivitySelection | null>(null)
   const [mode, setMode] = useState<RoutineMode>('normal')
   const [modeSaving, setModeSaving] = useState(false)
   const [settings, setSettings] = useState<AppSettings>(defaultSettings())
-  const [appearanceSaving, setAppearanceSaving] = useState(false)
-  const [appearanceFeedback, setAppearanceFeedback] = useState<AppearanceFeedback>({ kind: 'idle', message: '' })
+  const { appearanceSaving, appearanceFeedback, changeAppearance } = useAppearance(settings, setSettings)
   const [completions, setCompletions] = useState<DailyCompletion[]>([])
   const [dailySnapshots, setDailySnapshots] = useState<DailyPlanSnapshot[]>([])
   const [checkIn, setCheckIn] = useState<DailyCheckIn | null>(null)
@@ -90,15 +75,13 @@ function App() {
   const [deliverySelection, setDeliverySelection] = useState<DeliverySelection>({ revision: 0 })
   const [studyLogs, setStudyLogs] = useState<StudyLog[]>([])
   const [progress, setProgress] = useState<ThirtyDayProgress[]>([])
-  const [bodyMeasurements, setBodyMeasurements] = useState<BodyMeasurement[]>([])
-  const [mealLogs, setMealLogs] = useState<MealLog[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
   const [savingIds, setSavingIds] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const { financialRecords, financialGoals, categoryBudgets, financePlanning, hydrateFinance, saveFinancialRecord, deleteFinancialRecord, saveFinancialGoal, saveCategoryBudget, removeFinancialPlan, financeOperations } = useFinanceState(dateKey, setMessage)
-  const [online, setOnline] = useState(navigator.onLine)
-  const [storagePersistence, setStoragePersistence] = useState<StoragePersistence>('checking')
+  const { bodyMeasurements, mealLogs, hydrateNutrition, saveBodyMeasurement, deleteBodyMeasurement, saveMealLog, deleteMealLog } = useNutritionState(setMessage)
+  const { online, storagePersistence } = useDeviceStatus()
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000)
@@ -138,8 +121,7 @@ function App() {
         hydrateFinance(loaded)
         setStudyLogs(loaded.studyLogs)
         setProgress(loaded.progress)
-        setBodyMeasurements(loaded.bodyMeasurements)
-        setMealLogs(loaded.mealLogs)
+        hydrateNutrition(loaded)
       } catch {
         if (active) setLoadError(true)
       } finally {
@@ -148,33 +130,7 @@ function App() {
     }
     load()
     return () => { active = false }
-  }, [dateKey, hydrateFinance])
-
-  useEffect(() => {
-    const onOnline = () => setOnline(true)
-    const onOffline = () => setOnline(false)
-    window.addEventListener('online', onOnline)
-    window.addEventListener('offline', onOffline)
-    return () => { window.removeEventListener('online', onOnline); window.removeEventListener('offline', onOffline) }
-  }, [])
-
-  useEffect(() => {
-    const onPopState = () => setTrainingSelection(workoutFromUrl())
-    window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
-  }, [])
-
-  useEffect(() => {
-    async function requestPersistence() {
-      if (!navigator.storage?.persist || !navigator.storage?.persisted) return setStoragePersistence('unsupported')
-      try {
-        const already = await navigator.storage.persisted()
-        const granted = already || await navigator.storage.persist()
-        setStoragePersistence(granted ? 'granted' : 'not-granted')
-      } catch { setStoragePersistence('not-granted') }
-    }
-    requestPersistence()
-  }, [])
+  }, [dateKey, hydrateFinance, hydrateNutrition])
 
   useEffect(() => {
     if (!message) return
@@ -182,6 +138,7 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [message])
 
+  const financeArea = financeAreaFor(tab)
   const todayItems = useMemo(() => filterRoutineForDay(routineItems, now.getDay(), mode, settings), [now, mode, settings])
   const todayStates = new Map(completions.filter((item) => item.localDate === dateKey).map((item) => [item.routineItemId, item.state]))
   const todayCompleted = new Set([...todayStates].filter(([, state]) => state === 'done').map(([id]) => id))
@@ -304,6 +261,18 @@ function App() {
     finally { setModeSaving(false) }
   }
 
+  async function saveSettings(next: AppSettings) {
+    const synchronizedNext: AppSettings = { ...next, theme: effectiveTheme(settings.theme), appearanceVersion: 2 }
+    const snapshotPlan = prepareWeekSnapshots(dailySnapshots, dateKey, synchronizedNext.preferredMode, synchronizedNext, dateKey)
+    try {
+      await repository.saveSettingsAndDailySnapshots(synchronizedNext, snapshotPlan.changed)
+      setSettings(synchronizedNext)
+      setMode(synchronizedNext.preferredMode)
+      setDailySnapshots(snapshotPlan.all)
+      setMessage('Ajustes salvos.')
+    } catch (error) { setMessage(readableError(error, 'Não foi possível salvar os ajustes.')) }
+  }
+
   async function changeTrainingWeek(next: number, successMessage: string) {
     const trainingWeek = clampTrainingWeek(next)
     const nextSettings = { ...settings, trainingWeek }
@@ -323,94 +292,16 @@ function App() {
     } catch { setMessage('Não foi possível salvar o progresso técnico. Tente novamente.') }
   }
 
-  async function changeAppearance(nextTheme: EffectiveTheme) {
-    if (appearanceSaving) return false
-    if (effectiveTheme(settings.theme) === nextTheme) return true
-    const previousSettings = settings
-    const nextSettings: AppSettings = { ...settings, theme: nextTheme, appearanceVersion: 2 }
-    applyDocumentTheme(nextTheme)
-    setSettings(nextSettings)
-    setAppearanceSaving(true)
-    setAppearanceFeedback({ kind: 'saving', message: 'Salvando aparência…' })
-    try {
-      await repository.saveSettings(nextSettings)
-      setAppearanceFeedback({ kind: 'saved', message: `Aparência ${nextTheme === 'light' ? 'clara' : 'escura'} salva neste aparelho.` })
-      return true
-    } catch {
-      const previousTheme = effectiveTheme(previousSettings.theme)
-      applyDocumentTheme(previousTheme)
-      setSettings((current) => ({ ...current, theme: previousTheme, appearanceVersion: 2 }))
-      setAppearanceFeedback({ kind: 'error', message: `Não foi possível salvar a aparência. O modo ${previousTheme === 'light' ? 'claro' : 'escuro'} foi restaurado; tente novamente.` })
-      return false
-    } finally {
-      setAppearanceSaving(false)
-    }
-  }
-
   async function saveCheckIn(next: DailyCheckIn) {
     try { await repository.saveCheckIn(next); setCheckIn(next); setMessage('Checagem salva neste aparelho.'); return true }
     catch { setMessage('Não foi possível salvar a checagem. Tente novamente.'); return false }
   }
 
-  async function saveBodyMeasurement(next: BodyMeasurement) {
+  async function saveProgressItem(item: ThirtyDayProgress) {
     try {
-      await repository.saveBodyMeasurement(next)
-      setBodyMeasurements((current) => [...current.filter((item) => item.id !== next.id), next])
-      setMessage('Medida salva neste aparelho.')
-      return true
-    } catch (error) { setMessage(readableError(error, 'Não foi possível salvar a medida.')); return false }
-  }
-
-  async function deleteBodyMeasurement(id: string) {
-    try {
-      await repository.deleteBodyMeasurement(id)
-      setBodyMeasurements((current) => current.filter((item) => item.id !== id))
-      setMessage('Medida corporal excluída.')
-      return true
-    } catch (error) { setMessage(readableError(error, 'Não foi possível excluir a medida.')); return false }
-  }
-
-  async function saveMealLog(next: MealLog) {
-    try {
-      await repository.saveMealLog(next)
-      setMealLogs((current) => [...current.filter((item) => item.id !== next.id), next])
-      setMessage('Refeição salva neste aparelho.')
-      return true
-    } catch (error) { setMessage(readableError(error, 'Não foi possível salvar a refeição.')); return false }
-  }
-
-  async function deleteMealLog(id: string) {
-    try {
-      await repository.deleteMealLog(id)
-      setMealLogs((current) => current.filter((item) => item.id !== id))
-      setMessage('Registro de refeição excluído.')
-      return true
-    } catch (error) { setMessage(readableError(error, 'Não foi possível excluir a refeição.')); return false }
-  }
-
-  function focusContent() {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    document.getElementById('main-content')?.focus({ preventScroll: true })
-  }
-
-  function openWorkout(selection: TrainingSelection) {
-    const url = new URL(window.location.href)
-    url.searchParams.set('treino', selection)
-    window.history.pushState({ ...window.history.state, ritmoWorkout: true }, '', url)
-    setTrainingSelection(selection)
-    focusContent()
-  }
-
-  function closeWorkout() {
-    if (window.history.state?.ritmoWorkout) {
-      window.history.back()
-    } else {
-      const url = new URL(window.location.href)
-      url.searchParams.delete('treino')
-      window.history.replaceState(window.history.state, '', url)
-      setTrainingSelection(null)
-    }
-    focusContent()
+      await repository.saveProgress(item)
+      setProgress((current) => [...current.filter((existing) => existing.id !== item.id), item])
+    } catch (error) { setMessage(readableError(error, 'Não foi possível salvar o progresso.')) }
   }
 
   function openActivity(item: RoutineItem, day: number) {
@@ -420,20 +311,19 @@ function App() {
   }
 
   function navigateTab(next: Tab) {
-    if (trainingSelection) {
-      const url = new URL(window.location.href)
-      url.searchParams.delete('treino')
-      window.history.replaceState(window.history.state, '', url)
-      setTrainingSelection(null)
-    }
+    if (trainingSelection) clearWorkout()
     if (next === 'registros' || next === 'estudos') setRecordsVisited(true)
     setTab(next)
     focusContent()
   }
 
-  function runQuickAction(action: string) {
-    setFinanceRegistration((current) => ({ intent: action === 'income' ? 'entrada' : 'saida', revision: (current?.revision ?? 0) + 1 }))
+  function openFinanceRegistration(intent: 'entrada' | 'saida') {
+    setFinanceRegistration((current) => ({ intent, revision: (current?.revision ?? 0) + 1 }))
     navigateTab('financeiro')
+  }
+
+  function runQuickAction(action: string) {
+    openFinanceRegistration(action === 'income' ? 'entrada' : 'saida')
   }
 
   if (loading) return <main className="loading-state"><div className="spinner" /><p>Preparando sua rotina…</p></main>
@@ -459,11 +349,13 @@ function App() {
           {tab === 'semana' && <WeekView settings={settings} selectedDay={selectedWeekDay} todayDay={now.getDay()} onSelectedDay={setSelectedWeekDay} onOpen={openActivity} completed={todayCompleted} onToggle={toggleCompletion} />}
           {tab === 'treinos' && <TrainingHubView trainingWeek={clampTrainingWeek(settings.trainingWeek)} mode={mode} onTrainingWeek={changeTrainingWeek} onOpenTraining={openWorkout} />}
           {tab === 'nutricao' && <NutritionView today={dateKey} measurements={bodyMeasurements} mealLogs={mealLogs} snapshots={dailySnapshots} completions={completions} shifts={deliveryShifts} expenses={expenses} records={financialRecords} onSaveMeasurement={saveBodyMeasurement} onSaveMeal={saveMealLog} onDeleteMeasurement={deleteBodyMeasurement} onDeleteMeal={deleteMealLog} />}
-          {tab === 'financeiro' && <FinanceView planning={financePlanning} operations={financeOperations} today={dateKey} shifts={deliveryShifts} expenses={expenses} records={financialRecords} goals={financialGoals} budgets={categoryBudgets} registrationRequest={financeRegistration} onGoal={saveFinancialGoal} onBudget={saveCategoryBudget} onDeleteGoal={(id) => removeFinancialPlan("goal", id)} onDeleteBudget={(id) => removeFinancialPlan("budget", id)} onSave={saveFinancialRecord} onExpense={saveLinkedExpense} onDeleteMovement={(source, id) => source === 'financial' ? deleteFinancialRecord(id) : deleteLinkedExpense(id)} onDelivery={(id) => { setDeliverySelection((current) => ({ id, revision: current.revision + 1 })); navigateTab('registros') }} />}
-          {tab === 'progresso' && <ProgressView planning={financePlanning} today={dateKey} snapshots={dailySnapshots} completions={completions} studyLogs={studyLogs} deliveryShifts={deliveryShifts} expenses={expenses} financialRecords={financialRecords} financialGoals={financialGoals} categoryBudgets={categoryBudgets} onFinance={() => navigateTab('financeiro')} progress={progress} weeklySummary={weeklySummary} previousWeeklySummary={previousWeeklySummary} onToggle={async (item) => { try { await repository.saveProgress(item); setProgress((v) => [...v.filter((p) => p.id !== item.id), item]) } catch (error) { setMessage(readableError(error, 'Não foi possível salvar o progresso.')) } }} />}
-          {tab === 'ajustes' && <SettingsView settings={settings} persistence={storagePersistence} appearanceSaving={appearanceSaving} appearanceFeedback={appearanceFeedback} onAppearance={changeAppearance} onSettings={async (next) => { const synchronizedNext: AppSettings = { ...next, theme: effectiveTheme(settings.theme), appearanceVersion: 2 }; const snapshotPlan = prepareWeekSnapshots(dailySnapshots, dateKey, synchronizedNext.preferredMode, synchronizedNext, dateKey); try { await repository.saveSettingsAndDailySnapshots(synchronizedNext, snapshotPlan.changed); setSettings(synchronizedNext); setMode(synchronizedNext.preferredMode); setDailySnapshots(snapshotPlan.all); setMessage('Ajustes salvos.') } catch (error) { setMessage(readableError(error, 'Não foi possível salvar os ajustes.')) } }} onMessage={setMessage} onImported={() => window.location.reload()} onCleared={() => window.location.reload()} />}
+          {tab === 'nutricao-plano' && <NutritionPlanView measurements={bodyMeasurements} />}
+          {financeArea && <FinanceView area={financeArea} onArea={(next) => navigateTab(financeDestinations[next])} planning={financePlanning} operations={financeOperations} today={dateKey} shifts={deliveryShifts} expenses={expenses} records={financialRecords} goals={financialGoals} budgets={categoryBudgets} registrationRequest={financeRegistration} onGoal={saveFinancialGoal} onBudget={saveCategoryBudget} onDeleteGoal={(id) => removeFinancialPlan("goal", id)} onDeleteBudget={(id) => removeFinancialPlan("budget", id)} onSave={saveFinancialRecord} onExpense={saveLinkedExpense} onDeleteMovement={(source, id) => source === 'financial' ? deleteFinancialRecord(id) : deleteLinkedExpense(id)} onDelivery={(id) => { setDeliverySelection((current) => ({ id, revision: current.revision + 1 })); navigateTab('registros') }} />}
+          {tab === 'progresso' && <ProgressView planning={financePlanning} today={dateKey} snapshots={dailySnapshots} completions={completions} studyLogs={studyLogs} deliveryShifts={deliveryShifts} expenses={expenses} financialRecords={financialRecords} financialGoals={financialGoals} categoryBudgets={categoryBudgets} onFinance={() => navigateTab('financeiro')} weeklySummary={weeklySummary} previousWeeklySummary={previousWeeklySummary} />}
+          {tab === 'plano-30-dias' && <ThirtyDayPlanView progress={progress} onToggle={saveProgressItem} />}
+          {tab === 'ajustes' && <SettingsView settings={settings} persistence={storagePersistence} appearanceSaving={appearanceSaving} appearanceFeedback={appearanceFeedback} onAppearance={changeAppearance} onSettings={saveSettings} onMessage={setMessage} onImported={() => window.location.reload()} onCleared={() => window.location.reload()} />}
         </>}
-        {recordsVisited && <div hidden={(tab !== 'registros' && tab !== 'estudos') || !!trainingSelection}><RecordsView accounts={financePlanning.accounts} deliverySelection={deliverySelection} kind={tab === 'estudos' ? 'estudo' : 'delivery'} onExpenseRegistration={() => { setFinanceRegistration((current) => ({ intent: 'saida', revision: (current?.revision ?? 0) + 1 })); navigateTab('financeiro') }} dateKey={dateKey} shifts={deliveryShifts} expenses={expenses} financialRecords={financialRecords} studyLogs={studyLogs} onShift={saveLinkedShift} onStudy={saveLinkedStudy} onDeleteShift={deleteDeliveryShift} onDeleteStudy={deleteStudyLog} /></div>}
+        {recordsVisited && <div hidden={(tab !== 'registros' && tab !== 'estudos') || !!trainingSelection}><RecordsView accounts={financePlanning.accounts} deliverySelection={deliverySelection} kind={tab === 'estudos' ? 'estudo' : 'delivery'} onExpenseRegistration={() => openFinanceRegistration('saida')} dateKey={dateKey} shifts={deliveryShifts} expenses={expenses} financialRecords={financialRecords} studyLogs={studyLogs} onShift={saveLinkedShift} onStudy={saveLinkedStudy} onDeleteShift={deleteDeliveryShift} onDeleteStudy={deleteStudyLog} /></div>}
         </Suspense>
       </main>
 
@@ -472,16 +364,5 @@ function App() {
     </div>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
 
 export default App

@@ -1,4 +1,4 @@
-import { formatMoney } from '../../../core/domain'
+import { formatMoney } from '../../../core/money'
 import { summarizeFinance, type FinancialMovement } from '../finance'
 
 export function FinanceSummary({ rows, compact = false, onOpen }: { rows: readonly FinancialMovement[], compact?: boolean, onOpen?: () => void }) {

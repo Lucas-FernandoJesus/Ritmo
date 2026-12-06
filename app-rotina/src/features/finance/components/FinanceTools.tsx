@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { formatMoney } from '../../../core/domain'
+import { formatMoney } from '../../../core/money'
 import { buildMonthlyClosing } from '../finance-closing'
 import { calculateScenario } from '../finance-plans'
 import { dateLabel, numberLabel, percentLabel, type FinanceAnalysis } from '../finance-analysis'

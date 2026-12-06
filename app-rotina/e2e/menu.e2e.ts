@@ -1,12 +1,12 @@
 import { expect, goToTab, openAppOnTuesday, test } from './fixtures'
 
-test('oferece estudos na Rotina e ações financeiras rápidas', async ({ page }) => {
+test('oferece estudos no dia a dia e ações financeiras rápidas', async ({ page }) => {
   await openAppOnTuesday(page)
   await page.getByRole('button', { name: 'Abrir menu principal', exact: true }).click()
 
   const actions = page.getByRole('group', { name: 'Ações rápidas' })
   await expect(actions.getByRole('button')).toHaveText(['Entrada', 'Saída'])
-  await page.getByRole('group', { name: 'Rotina' }).getByRole('button', { name: 'Estudos', exact: true }).click()
+  await page.getByRole('group', { name: 'Dia a dia' }).getByRole('button', { name: 'Estudos', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Estudos', exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Abrir menu principal', exact: true }).click()
@@ -41,7 +41,7 @@ for (const theme of ['light', 'dark'] as const) test(`menu em tela cheia, teclad
     await expect(menu.getByRole('button', { name: 'Financeiro', exact: true })).toBeFocused()
     await expect(menu.getByRole('heading', { name: 'Menu principal' })).toHaveCount(0)
     const choices = menu.getByRole('navigation').getByRole('button')
-    expect(await choices.allTextContents()).toEqual(['Hoje', 'Semana', 'Estudos', 'Progresso', 'Treinos', 'Nutrição', 'Delivery', 'Financeiro', 'Ajustes'])
+    expect(await choices.allTextContents()).toEqual(['Hoje', 'Semana', 'Treinos', 'Estudos', 'Delivery', 'Nutrição', 'Financeiro', 'Progresso', 'Análises financeiras', 'Planejamento financeiro', 'Plano alimentar', 'Plano de 30 dias', 'Patrimônio', 'Ferramentas financeiras', 'Ajustes'])
     await expect(menu.locator('nav svg')).toHaveCount(0)
     expect(await menu.evaluate((element) => getComputedStyle(element).backgroundColor)).toMatch(/rgba\(.+,\s*0\.[1-9]/)
     await expect(menu.locator('.main-menu-content')).toHaveCSS('transform', 'none')

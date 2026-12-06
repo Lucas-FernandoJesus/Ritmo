@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { formatMoney } from '../../../core/domain'
+import { formatMoney } from '../../../core/money'
 import { dateLabel } from '../finance-analysis'
 import { accountBalances, assetKindLabels } from '../finance-plans'
 import type { AccountTransfer, AssetAccount, AssetKind, DeliveryShift, Expense, FinancialRecord, InstallmentPlan, RecurringPlan } from '../../../core/types'

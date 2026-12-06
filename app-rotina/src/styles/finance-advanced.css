@@ -1,0 +1,41 @@
+/* Financeiro: planejamento, recorrências e exportações. */
+.finance-advanced { margin: 24px 0; }
+.finance-advanced > .subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.finance-advanced > .subnav button { flex: 1 1 130px; padding: 8px 12px; }
+.finance-advanced h3, .finance-advanced h4, .finance-advanced p, .finance-advanced strong { overflow-wrap: anywhere; }
+.finance-schedules > section, .finance-schedules > .planning-columns { margin-top: 24px; }
+.finance-schedules .finance-movement-heading h4 { margin: 0; }
+.finance-advanced .planning-columns > article { min-width: 0; }
+.recurring-year { padding-top: 24px; border-top: 1px solid var(--line); }
+.recurring-year-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.recurring-year-heading h3, .recurring-year-details h4 { margin: 0 0 4px; }
+.recurring-year-navigation { display: grid; grid-template-columns: 48px minmax(76px, auto) 48px; align-items: center; text-align: center; gap: 8px; }
+.recurring-year-navigation button { min-width: 48px; min-height: 48px; padding: 0; font-size: 1.5rem; }
+.recurring-year-navigation select { min-width: 76px; min-height: 48px; padding-inline: 8px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.recurring-year-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+.recurring-year-totals article { min-width: 0; padding: 16px; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--surface-soft); }
+.recurring-year-totals span, .recurring-year-totals strong { display: block; }
+.recurring-year-totals span { color: var(--muted); font-size: .82rem; }
+.recurring-year-totals strong { margin-top: 6px; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.recurring-year-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.recurring-year-month { min-width: 0; min-height: 132px; padding: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; touch-action: manipulation; }
+.recurring-year-month:hover { background: var(--surface-soft); }
+.recurring-year-month.selected { border-width: 3px; padding: 12px; box-shadow: inset 0 0 0 1px var(--primary); }
+.recurring-year-month-name { font-weight: 700; }
+.recurring-year-month strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.recurring-year-month small { color: var(--muted); line-height: 1.35; }
+.recurring-year-details { margin-top: 20px; padding: 16px; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--surface-soft); }
+.recurring-year-occurrence h5 { margin: 0; font-size: 1rem; }
+.recurring-year-occurrence:last-child { padding-bottom: 0; }
+.finance-exports { margin-top: 24px; }
+@media (max-width: 360px) {
+  .recurring-year-grid, .recurring-year-totals { grid-template-columns: 1fr; }
+  .recurring-year-heading { align-items: flex-start; }
+  .recurring-year-navigation { width: 100%; grid-template-columns: 48px 1fr 48px; }
+}
+@media (max-width: 360px) {
+  .finance-filters { grid-template-columns: 1fr; }
+  .finance-delivery .result-strip { grid-template-columns: 1fr; }
+  .finance-analysis-content { padding: 0 12px 16px; }
+  .finance-distributions { grid-template-columns: 1fr; }
+}

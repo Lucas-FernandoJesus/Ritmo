@@ -1,4 +1,4 @@
-import { localDateKey } from '../../core/domain'
+import { localDateKey } from '../../core/dates'
 import { sumMoney } from '../../core/money'
 import type { BodyMeasurement, DailyCompletion, DailyPlanSnapshot, MealLog } from '../../core/types'
 import { buildFinancialMovements, type FinanceSources, type FinancialMovement } from '../finance/finance'

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { buildFinancialMovements, filterFinancialMovements, financialPeriod, summarizeFinance, deliveryFinancials, settleFinancialRecord } from './finance'
-import { shiftDuration, isValidDeliveryShift, isValidExpense, isValidFinancialRecord, validateBackup, defaultSettings } from '../../core/domain'
+import { shiftDuration } from '../../core/delivery'
+import { isValidDeliveryShift, isValidExpense, isValidFinancialRecord, validateBackup } from '../../core/validation'
+import { defaultSettings } from '../../core/settings'
 import { moneyFromInput, moneyInputValue } from '../../core/money'
 import type { DeliveryShift, Expense, FinancialRecord } from '../../core/types'
 

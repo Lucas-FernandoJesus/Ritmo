@@ -1,10 +1,10 @@
 # Pesquisa e plano de exercícios de Muay Thai do Ritmo
 
-Pesquisa: 25–26/09/2026; transcrições coletadas em 30/09/2026; revisão e integração em 01/10/2026. Estado: **progressão técnica implementada na tela Treinos, com níveis, pré-requisitos, critérios, recomendações e registro por habilidade**. Documentos de apoio: [inventário integral](./inventario.md), [fichas das aulas verificadas](./fichas.md) e [transcrições com manifesto](./transcricoes/README.md).
+Pesquisa: 25–26/09/2026; transcrições coletadas em 30/09/2026; revisão e integração em 01/10/2026. Estado: **progressão técnica implementada na tela Treinos, com níveis, pré-requisitos, critérios, recomendações e registro por habilidade**. Documentos de apoio: [inventário integral](./inventario.md), [fichas das aulas verificadas](./fichas.md) e transcrições com manifesto.
 
 ## 1. Contexto real do projeto
 
-O Ritmo é uma PWA pessoal de rotina, local e utilizável offline. O treino matinal de Muay Thai previsto em [`03_treino_muay_thai_matinal.txt`](../rotina/03_treino_muay_thai_matinal.txt) ocorre segunda e quarta, 06h20–06h40, com sexta opcional. O objetivo atual é técnica, movimentação e condicionamento em sessões curtas.
+O Ritmo é uma PWA pessoal de rotina, local e utilizável offline. O treino matinal de Muay Thai previsto em `03_treino_muay_thai_matinal.txt` ocorre segunda e quarta, 06h20–06h40, com sexta opcional. O objetivo atual é técnica, movimentação e condicionamento em sessões curtas.
 
 **Premissa do plano:** o usuário está liberado para todas as modalidades; impacto e potência que envolvem o braço esquerdo progridem de forma gradual, e dor é o principal sinal para interromper ou regredir.
 
@@ -25,11 +25,8 @@ O acervo utilizável reúne **141 posições e 126 vídeos distintos** nas quatr
 
 ### Skills e ferramentas: registro para retomada
 
-As skills aplicadas ou avaliadas nesta pesquisa estão na [coleção local](../../.agents/skills/README.md). O método e a procedência de cada texto constam no [índice de transcrições](./transcricoes/README.md).
+As legendas originais foram coletadas com `yt-dlp` por scripts locais de pesquisa, removidos do repositório (disponíveis no histórico do Git). O método e a procedência de cada texto constam no índice de transcrições, mantido apenas localmente. A skill [`muay-thai-professor`](../../.agents/skills/muay-thai-professor/SKILL.md) orienta a evolução técnica destes documentos.
 
-- A [skill local `youtube-research`](../../.agents/skills/youtube-research/SKILL.md) preserva o fluxo de inventário, verificação de conteúdo e atualização destes documentos no repositório. Ela não instala ferramentas nem transcreve áudio por si só.
-- `youtube-report` **não transcreve**. Recebe texto de transcrição já disponível e produz um relatório Markdown **por vídeo**, no formato `Highlights` / `Video Details`. Poderia ser usada para fichas narrativas individuais, mas não recuperaria legendas ausentes nem substitui esta síntese integrada.
-- `youtube-transcribe` define o fluxo de áudio via `yt-dlp`, `ffmpeg` e API de ASR. A chave `ASR_API_KEY` não estava disponível. `yt-dlp` foi instalado temporariamente para obter as legendas originais; não houve transcrição pela API da skill.
 - As páginas, posições e durações foram obtidas pelo navegador/Playwright; a coleta salvou texto do próprio vídeo com marcações de tempo.
 - Não ampliar automaticamente para outras playlists.
 
@@ -80,8 +77,8 @@ As [fichas das aulas verificadas](./fichas.md) registram o conteúdo observado p
 ## 6. Pendências explícitas
 
 - Ampliar a revisão visual somente quando uma nova técnica ou correção depender de gesto ainda não conferido; isso não bloqueia o conjunto atual de práticas.
-- Se forem produzidas fichas com `youtube-report`, alimentá-la com uma transcrição já obtida e **não** chamar o resultado de transcrição original. A skill não resolve vídeos sem texto.
-- As 127 legendas completas foram salvas em [`transcricoes/`](./transcricoes/README.md), com manifesto e origem. Os vídeos do YouTube continuam externos ao app; as instruções essenciais do app seguem offline.
+- Fichas novas devem partir de uma transcrição já obtida e **não** ser chamadas de transcrição original.
+- As 127 legendas completas foram salvas em `transcricoes/`, com manifesto e origem. Os vídeos do YouTube continuam externos ao app; as instruções essenciais do app seguem offline.
 
 ## 7. Comparação com as fontes recebidas em 27/10/2026
 
@@ -91,4 +88,4 @@ As fontes e os limites de verificação individuais estão no [inventário compl
 
 **O que não deve ser transplantado:** os três rounds de três minutos do guia doméstico, seu circuito e modalidades; as três práticas semanais, equipamentos e eventual contato do plano de primeiro mês; e quaisquer volumes de sessões atléticas. São planos de outros públicos e contextos. O Ritmo mantém a sessão matinal curta, o calendário já definido, a sexta opcional, os modos reduzidos/mínimos e a progressão individual de modalidade. As recomendações do Atlas são referências editoriais, não substituem o treinador presencial nem o plano do usuário.
 
-**Vídeos recebidos:** as legendas em inglês foram resumidas e os storyboards amostrados em [referências complementares](./transcricoes/README.md). O vídeo de Sean Fagan demonstra dez blocos de sombra; a combinação curta seguida de defesa acrescenta uma habilidade ausente e entrou no bloco 5, sem rounds extras. Os demais itens se sobrepõem ao catálogo. O vídeo de Dark needle apresenta fala genérica sobre treino em casa sobreposta principalmente a montagens, sem demonstrações contínuas; não fundamenta exercícios novos. Os vídeos não alteram a contagem das 127 transcrições das playlists.
+**Vídeos recebidos:** as legendas em inglês foram resumidas e os storyboards amostrados em referências complementares. O vídeo de Sean Fagan demonstra dez blocos de sombra; a combinação curta seguida de defesa acrescenta uma habilidade ausente e entrou no bloco 5, sem rounds extras. Os demais itens se sobrepõem ao catálogo. O vídeo de Dark needle apresenta fala genérica sobre treino em casa sobreposta principalmente a montagens, sem demonstrações contínuas; não fundamenta exercícios novos. Os vídeos não alteram a contagem das 127 transcrições das playlists.

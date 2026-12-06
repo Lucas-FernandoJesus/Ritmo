@@ -1,4 +1,4 @@
-import { shiftDuration } from '../../core/domain'
+import { shiftDuration } from '../../core/delivery'
 import { deliveryFinancials } from '../finance/finance'
 import type { DailyCompletion, DailyPlanSnapshot, DeliveryShift, Expense, FinancialRecord, StudyLog } from '../../core/types'
 

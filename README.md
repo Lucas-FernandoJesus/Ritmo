@@ -6,7 +6,7 @@
 
 **Ritmo** is a local-first Progressive Web App (PWA) I built to plan and track my daily routine on my phone. It works offline, needs no account or server, and stores everything in the browser with IndexedDB.
 
-The repository also includes instructions and reusable skills for AI coding agents (`AGENTS.md` and `.agents/skills/`), covering UI/UX, Playwright testing and research.
+The repository also includes instructions and reusable skills for AI coding agents (`AGENTS.md` and `.agents/skills/`), covering UI/UX, Playwright testing, Muay Thai coaching and nutrition.
 
 ### Features
 
@@ -38,7 +38,7 @@ See the [app README](app-rotina/README.md) (Portuguese) for tests, build, backup
 
 O **Ritmo** é um aplicativo web progressivo (PWA) *local-first* que criei para planejar e acompanhar minha rotina pelo celular. Funciona offline, sem conta nem servidor, e grava tudo no navegador com IndexedDB.
 
-O repositório também traz instruções e *skills* reutilizáveis para agentes de IA (`AGENTS.md` e `.agents/skills/`), cobrindo UI/UX, testes com Playwright e pesquisa.
+O repositório também traz instruções e *skills* reutilizáveis para agentes de IA (`AGENTS.md` e `.agents/skills/`), cobrindo UI/UX, testes com Playwright, Muay Thai e nutrição.
 
 ### Funcionalidades
 
@@ -54,12 +54,12 @@ O repositório também traz instruções e *skills* reutilizáveis para agentes 
 |---|---|
 | [`app-rotina/`](app-rotina/) | PWA, dependências, código-fonte, testes e instruções de execução/publicação |
 | [`docs/estrutura.md`](docs/estrutura.md) | Mapa dos arquivos, responsabilidades e critérios de organização |
-| [`docs/telas-e-funcionalidades.md`](docs/telas-e-funcionalidades.md) | Destino de cada ação nas três áreas e em Ajustes |
+| [`docs/telas-e-funcionalidades.md`](docs/telas-e-funcionalidades.md) | Menu por nível de uso e destino de cada ação |
 | [`GLOSSARY.md`](GLOSSARY.md) | Termos da rotina, registros e Financeiro |
 | [`docs/financeiro.md`](docs/financeiro.md) | Arquitetura, persistência e regras do Financeiro |
 | [`docs/design-system/ritmo/`](docs/design-system/ritmo/) | Identidade visual atual e arquivos históricos de referência |
 | [`docs/muay-thai/`](docs/muay-thai/) | [Pesquisa e plano](docs/muay-thai/pesquisa-e-plano.md), [inventário dos vídeos](docs/muay-thai/inventario.md) e [fichas das aulas](docs/muay-thai/fichas.md) |
-| [`.agents/skills/README.md`](.agents/skills/README.md) | Índice das skills usadas ou consultadas; instruções, recursos, licenças e manifesto de integridade |
+| [`.agents/skills/README.md`](.agents/skills/README.md) | Índice das skills usadas no desenvolvimento; instruções, recursos, licenças e manifesto de integridade |
 | `.github/workflows/` | Validação e publicação da aplicação no GitHub Pages |
 
 ### Como executar

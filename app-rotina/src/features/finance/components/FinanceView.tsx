@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { formatMoney, paymentMethodLabel } from '../../../core/domain'
+import { formatMoney, paymentMethodLabel } from '../../../core/money'
 import { filterFinancialMovements, financialPeriod, financialStatusLabels, financialTypeLabels, settleFinancialRecord, summarizeFinance, type FinancialMovement, type FinancialPeriod, type FinancialStatus } from '../finance'
 import type { CategoryBudget, DeliveryShift, Expense, FinancialGoal, FinancialRecord, FinancialType, FinancePlanningData } from '../../../core/types'
 import { Field, PageTitle } from '../../../components/FormPrimitives'
@@ -9,6 +9,7 @@ import { buildFinanceAnalysis } from '../finance-analysis'
 import { FinancePlanning, type PlanningCallbacks } from './FinancePlanning'
 import { FinanceAlerts, FinanceComparison, FinanceDeliveryInsights, FinancePeriodAnalysis, FinanceProjection } from './FinanceInsights'
 import { FinanceAdvanced, type FinanceOperationCallbacks } from './FinanceAdvanced'
+import type { FinanceArea } from '../../navigation/areas'
 
 interface FinanceViewProps extends PlanningCallbacks {
   planning: FinancePlanningData
@@ -24,9 +25,11 @@ interface FinanceViewProps extends PlanningCallbacks {
   onDeleteMovement: (source: 'expense' | 'financial', id: string) => Promise<boolean>
   onDelivery: (id?: string) => void
   registrationRequest?: FinanceRegistrationRequest
+  /** Parte exibida; cada parte é um destino do menu principal. */
+  area: FinanceArea
+  onArea: (area: FinanceArea) => void
 }
 
-type FinanceArea = 'overview' | 'planning' | 'wealth' | 'analysis' | 'tools'
 type RegisterIntent = 'entrada' | 'saida' | 'credito' | 'pendencia'
 export interface FinanceRegistrationRequest { intent: RegisterIntent; revision: number }
 
@@ -45,8 +48,8 @@ const registerIntents: readonly { id: RegisterIntent; label: string }[] = [
   { id: 'pendencia', label: 'A pagar' },
 ]
 
-export function FinanceView({ planning, operations, today, shifts, expenses, records, onSave, onExpense, onDeleteMovement, onDelivery, registrationRequest, goals, budgets, onGoal, onBudget, onDeleteGoal, onDeleteBudget }: FinanceViewProps) {
-  const [area, setArea] = useState<FinanceArea>('overview')
+export function FinanceView({ planning, operations, today, shifts, expenses, records, onSave, onExpense, onDeleteMovement, onDelivery, registrationRequest, area, onArea, goals, budgets, onGoal, onBudget, onDeleteGoal, onDeleteBudget }: FinanceViewProps) {
+  const [shownArea, setShownArea] = useState(area)
   const [registering, setRegistering] = useState<RegisterIntent | null>(registrationRequest?.intent ?? null)
   const [handledRegistrationRevision, setHandledRegistrationRevision] = useState(registrationRequest?.revision)
   const [registerOpen, setRegisterOpen] = useState(false)
@@ -77,9 +80,14 @@ export function FinanceView({ planning, operations, today, shifts, expenses, rec
   const summary = summarizeFinance(periodRows)
   const categories = [...new Set(allRows.map((row) => row.category))].sort()
   const firstUse = !shifts.length && !expenses.length && !records.length && !goals.length && !budgets.length && !planning.recurringPlans.length && !planning.installmentPlans.length && !planning.accounts.length && !planning.transfers.length
+  if (area !== shownArea) {
+    setShownArea(area)
+    setRegistering(null)
+    setEditing(undefined)
+    setEditingExpense(undefined)
+  }
   if (registrationRequest && registrationRequest.revision !== handledRegistrationRevision) {
     setHandledRegistrationRevision(registrationRequest.revision)
-    setArea('overview')
     setEditing(undefined)
     setEditingExpense(undefined)
     setRegistering(registrationRequest.intent)
@@ -114,7 +122,7 @@ export function FinanceView({ planning, operations, today, shifts, expenses, rec
     focusForm()
   }
   function closeForm() { setRegistering(null); setEditing(undefined); setEditingExpense(undefined); registerTrigger.current?.focus() }
-  function openArea(next: FinanceArea) { setArea(next); setRegistering(null); setEditing(undefined); setEditingExpense(undefined); window.scrollTo({ top: 0 }) }
+  function openArea(next: FinanceArea) { onArea(next) }
   async function settle(row: FinancialMovement) {
     if (settling) return
     const record = records.find((record) => record.id === row.sourceId)
@@ -166,7 +174,7 @@ export function FinanceView({ planning, operations, today, shifts, expenses, rec
         <div className="finance-filters"><Field label="Tipo do histórico"><select value={type} onChange={(event) => setType(event.target.value as FinancialType | '')}><option value="">Todos os tipos</option>{Object.entries(financialTypeLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Field><Field label="Categoria do histórico"><select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Todas as categorias</option>{categories.map((label) => <option key={label}>{label}</option>)}</select></Field><Field label="Origem do histórico"><select value={origin} onChange={(event) => setOrigin(event.target.value)}><option value="">Todas as origens</option>{['Delivery', 'Despesas', 'Financeiro', 'Recorrências', 'Parcelamentos'].map((label) => <option key={label}>{label}</option>)}</select></Field><Field label="Status do histórico"><select value={status} onChange={(event) => setStatus(event.target.value as FinancialStatus | '')}><option value="">Todos os status</option>{Object.entries(financialStatusLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Field></div>
         <Field label="Buscar descrição"><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar movimentação" /></Field>
         {!visibleRows.length && <div className="empty-state"><p>Nenhuma movimentação neste filtro. Registre um valor ou escolha outro período.</p></div>}
-        {visibleRows.slice(0, limit).map((row) => <article key={row.id} className={`finance-movement finance-${row.type}`}><div className="finance-movement-heading"><span className="finance-type">{financialTypeLabels[row.type]}</span><strong>{row.amount === null ? 'Não informado' : formatMoney(row.amount)}</strong></div><h3>{row.description}</h3><p className="section-description"><time dateTime={row.localDate}>{new Date(`${row.localDate}T12:00:00`).toLocaleDateString('pt-BR')}</time> · {row.category} · {row.origin}</p><p className="finance-status">{financialStatusLabels[row.status]}{row.deliveryShiftId && ' · Vinculado ao delivery'} · Forma de pagamento: {paymentMethodLabel(row.paymentMethod)}</p>{row.note && <p className="fine-print finance-note">{row.note}</p>}<div className="finance-row-actions">{row.source === 'planning' ? <button type="button" className="text-button" onClick={() => openArea('planning')}>Ver planejamento</button> : row.source === 'delivery' ? <button type="button" className="text-button" onClick={() => onDelivery(row.sourceId)}>Editar em Registros</button> : <button type="button" className="text-button" onClick={() => edit(row)}>Editar</button>}{row.source === 'financial' && row.status === 'aberto' && <button type="button" className="secondary-button" disabled={!!settling} onClick={() => settle(row)}>{settling === row.sourceId ? 'Salvando…' : row.type === 'credito' ? 'Receber' : 'Pagar'}</button>}{(row.source === 'financial' || row.source === 'expense') && <button type="button" className="text-button" aria-label={`Excluir ${row.source === 'expense' ? 'despesa' : 'lançamento'}: ${row.description}`} disabled={!!deleting} onClick={() => void remove(row)}>{deleting === row.id ? 'Excluindo…' : row.source === 'expense' ? 'Excluir despesa' : 'Excluir lançamento'}</button>}</div></article>)}
+        {visibleRows.slice(0, limit).map((row) => <article key={row.id} className={`finance-movement finance-${row.type}`}><div className="finance-movement-heading"><span className="finance-type">{financialTypeLabels[row.type]}</span><strong>{row.amount === null ? 'Não informado' : formatMoney(row.amount)}</strong></div><h3>{row.description}</h3><p className="section-description"><time dateTime={row.localDate}>{new Date(`${row.localDate}T12:00:00`).toLocaleDateString('pt-BR')}</time> · {row.category} · {row.origin}</p><p className="finance-status">{financialStatusLabels[row.status]}{row.deliveryShiftId && ' · Vinculado ao delivery'} · Forma de pagamento: {paymentMethodLabel(row.paymentMethod)}</p>{row.note && <p className="fine-print finance-note">{row.note}</p>}<div className="finance-row-actions">{row.source === 'planning' ? <button type="button" className="text-button" onClick={() => openArea('planning')}>Ver planejamento</button> : row.source === 'delivery' ? <button type="button" className="text-button" onClick={() => onDelivery(row.sourceId)}>Editar em Delivery</button> : <button type="button" className="text-button" onClick={() => edit(row)}>Editar</button>}{row.source === 'financial' && row.status === 'aberto' && <button type="button" className="secondary-button" disabled={!!settling} onClick={() => settle(row)}>{settling === row.sourceId ? 'Salvando…' : row.type === 'credito' ? 'Receber' : 'Pagar'}</button>}{(row.source === 'financial' || row.source === 'expense') && <button type="button" className="text-button" aria-label={`Excluir ${row.source === 'expense' ? 'despesa' : 'lançamento'}: ${row.description}`} disabled={!!deleting} onClick={() => void remove(row)}>{deleting === row.id ? 'Excluindo…' : row.source === 'expense' ? 'Excluir despesa' : 'Excluir lançamento'}</button>}</div></article>)}
         {visibleRows.length > limit && <button type="button" className="secondary-button" onClick={() => setLimit(limit + 50)}>Mostrar mais movimentações</button>}
       </section>
     </div>

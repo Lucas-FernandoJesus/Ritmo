@@ -1,4 +1,5 @@
-import { defaultSettings, isValidAccountTransfer, isValidAssetAccount, isValidBodyMeasurement, isValidCategoryBudget, isValidCheckIn, isValidCompletion, isValidDailyPlanSnapshot, isValidDeliveryShift, isValidExpense, isValidFinancialGoal, isValidFinancialRecord, isValidInstallmentPlan, isValidMealLog, isValidRecurringPlan, isValidProgress, isValidSettings, isValidStudyLog, SCHEMA_VERSION, validFinanceReferences, validateBackup } from '../core/domain'
+import { defaultSettings, SCHEMA_VERSION } from '../core/settings'
+import { isValidAccountTransfer, isValidAssetAccount, isValidBodyMeasurement, isValidCategoryBudget, isValidCheckIn, isValidCompletion, isValidDailyPlanSnapshot, isValidDeliveryShift, isValidExpense, isValidFinancialGoal, isValidFinancialRecord, isValidInstallmentPlan, isValidMealLog, isValidRecurringPlan, isValidProgress, isValidSettings, isValidStudyLog, validFinanceReferences, validateBackup } from '../core/validation'
 import { createOccurrenceRecord, planOccurrences } from '../features/finance/finance-plans'
 import type { AccountTransfer, AppSettings, AssetAccount, BackupData, BodyMeasurement, CategoryBudget, DailyCheckIn, DailyCompletion, DailyPlanSnapshot, DeliveryShift, Expense, FinancialGoal, FinancialRecord, InstallmentPlan, MealLog, PlanningReference, RecurringPlan, StudyLog, ThirtyDayProgress } from '../core/types'
 

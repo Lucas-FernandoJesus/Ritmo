@@ -1,0 +1,2 @@
+# Skills são verificadas por hash: preserve os bytes exatamente como versionados.
+.agents/skills/** -text

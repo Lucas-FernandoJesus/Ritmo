@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultSettings } from '../core/domain'
+import { defaultSettings } from '../core/settings'
 import { repository } from './repository'
 import type { BackupData, DeliveryShift, Expense, FinancialRecord } from '../core/types'
 

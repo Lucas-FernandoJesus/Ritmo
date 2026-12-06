@@ -1,13 +1,13 @@
 const APP_URL = new URL('./', self.location.href)
 const CACHE_PREFIX = `ritmo-${encodeURIComponent(APP_URL.pathname)}-`
-const CACHE_NAME = `${CACHE_PREFIX}v6`
+const CACHE_NAME = `${CACHE_PREFIX}v7`
 const CORE = [
   'asset-manifest.json',
   'manifest.webmanifest',
   'ritmo-mark.svg',
-  'icon-ebony-192.png',
-  'icon-ebony-512.png',
-  'icon-ebony-maskable-512.png',
+  'icon-192.png',
+  'icon-512.png',
+  'icon-maskable-512.png',
 ].map((path) => new URL(path, APP_URL).href)
 
 function isAppResource(url) {

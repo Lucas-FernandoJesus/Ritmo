@@ -1,4 +1,4 @@
-import { localDateKey, weekBounds } from '../../core/domain'
+import { localDateKey, weekBounds } from '../../core/dates'
 import { buildFinancialMovements, deliveryFinancials, filterFinancialMovements, summarizeFinance, type FinancialMovement, type FinancialPeriod, type FinanceSources } from './finance'
 import { moneyRatio, subtractMoney, sumMoney } from '../../core/money'
 import type { CategoryBudget, DeliveryCostKind, FinancialGoal, FinancialGoalType } from '../../core/types'

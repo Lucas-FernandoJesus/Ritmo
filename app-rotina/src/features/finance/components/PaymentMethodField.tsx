@@ -1,4 +1,4 @@
-import { paymentMethodLabels, paymentMethods } from '../../../core/domain'
+import { paymentMethodLabels, paymentMethods } from '../../../core/money'
 import type { PaymentMethod } from '../../../core/types'
 import { Field } from '../../../components/FormPrimitives'
 

@@ -1,4 +1,4 @@
-import { isLocalDate } from '../../core/domain'
+import { isLocalDate } from '../../core/dates'
 import { financialPeriod, summarizeFinance, type FinanceSources } from './finance'
 import { buildFinanceAnalysis } from './finance-analysis'
 import { accountBalances } from './finance-plans'

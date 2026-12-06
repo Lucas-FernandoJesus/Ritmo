@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { expenseCategories } from '../../routine/data'
-import { categoryBudgetId, formatMoney } from '../../../core/domain'
+import { categoryBudgetId } from '../../../core/validation'
+import { formatMoney } from '../../../core/money'
 import { budgetLabel, dateLabel, deliveryCostLabels, goalTypeLabels, numberLabel, type BudgetUsage, type GoalProgress } from '../finance-analysis'
 import { financialPeriod } from '../finance'
 import type { CategoryBudget, DeliveryCostKind, FinancialGoal, FinancialGoalType } from '../../../core/types'

@@ -1,6 +1,6 @@
 # Inventário dos vídeos de Muay Thai
 
-Pesquisa realizada em 25–26/09/2026, com coleta de transcrições em 30/09/2026. [Voltar ao relatório](./pesquisa-e-plano.md) · [Textos e manifesto](./transcricoes/README.md).
+Pesquisa realizada em 25–26/09/2026, com coleta de transcrições em 30/09/2026. [Voltar ao relatório](./pesquisa-e-plano.md) · Textos e manifesto.
 
 **V**: conteúdo verbal examinado por transcrição ou legendas; texto integral da legenda disponível na pasta de transcrições. **RV** seguido de um horário indica somente um trecho visual pontual conferido — não a aula toda nem validação individual da técnica. O inventário conserva somente as fontes utilizáveis no Ritmo. A posição continua sendo a ordem original exibida na playlist, por isso pode haver lacunas.
 
@@ -185,10 +185,10 @@ Estas fontes foram consultadas para comparar fundamentos e planos domésticos. N
 
 | Fonte | Conteúdo acessível | Estado e uso |
 |---|---|---|
-| [10 exercícios de boxe sombra de Muay Thai para iniciantes](https://www.youtube.com/watch?v=uFJSSYECov4) — Sean "Muay Thai Guy" Fagan, 13:08 | Legendas em inglês consultadas e 18 grades de storyboard revisadas. | [Resumo](./transcricoes/uFJSSYECov4-resumo.md). As grades confirmam demonstrações solo; detalhes técnicos finos permanecem limitados pela amostragem. |
+| [10 exercícios de boxe sombra de Muay Thai para iniciantes](https://www.youtube.com/watch?v=uFJSSYECov4) — Sean "Muay Thai Guy" Fagan, 13:08 | Legendas em inglês consultadas e 18 grades de storyboard revisadas. | Resumo. As grades confirmam demonstrações solo; detalhes técnicos finos permanecem limitados pela amostragem. |
 | [O trabalho de pés no Muay Thai: uma explicação](https://muaythai.com/pt-br/o-trabalho-de-pes-no-muay-thai-uma-explicacao/) | Texto acessível sobre postura, avanço/recuo/deslocamento lateral, ritmo e erros de base. | Leitura textual; comparar com a progressão de passos e recuperação de base já implementada. |
 | [Treinamento de Muay Thai – O básico](https://muaythai.com/pt-br/treinamento-de-muay-thai-o-basico/) | Texto sobre postura/guarda, jab-direto, chutes, joelhos e cotovelos. | Leitura textual; usar como panorama, sem importar afirmações promocionais, técnicas de contato ou progressões sem contexto. |
 | [Exercícios de Muay Thai: Explicações](https://muaythai.com/pt-br/exercicios-de-muay-thai-explicacoes/) | Taxonomia de sombra, corda, pads, saco, sparring, clinch, defesas, equilíbrio, reação, condicionamento, passos e combinações. | Leitura textual; serve para distinguir modalidades e pré-requisitos, não como prescrição de volume. |
 | [Muay Thai at home: three sessions](https://www.muaythaiatlas.com/guides/training/muay-thai-at-home/) | Três sessões domésticas distintas: sombra, saco opcional e condicionamento; inclui preparação do espaço e ressalvas de equipamento. | Leitura textual; estrutura útil, mas os rounds de 3 minutos, o volume, o esforço e o uso do saco não substituem o plano vigente do Ritmo. |
 | [Your First Month of Muay Thai: A Week-by-Week Training Plan](https://www.muaythaiatlas.com/guides/beginners/first-month-training-plan/) | Plano para quem entrou recentemente numa academia: postura/passos, guarda/chutes, combinações e contato condicionado ao treinador. | Leitura textual; heurísticas de foco único e progressão por fundamentos são úteis. Frequência, kit, sparring e calendário são específicos a iniciantes e academias do Reino Unido. |
-| [How To Learn Muay Thai At Home (Beginner’s Full Guide)](https://www.youtube.com/watch?v=9CLhUfHOkn0) — Dark needle, 10:36 | Legendas em inglês consultadas e 15 grades de storyboard revisadas. | [Resumo](./transcricoes/9CLhUfHOkn0-resumo.md). A montagem não demonstra de forma contínua a técnica narrada; não usada para prescrição. |
+| [How To Learn Muay Thai At Home (Beginner’s Full Guide)](https://www.youtube.com/watch?v=9CLhUfHOkn0) — Dark needle, 10:36 | Legendas em inglês consultadas e 15 grades de storyboard revisadas. | Resumo. A montagem não demonstra de forma contínua a técnica narrada; não usada para prescrição. |

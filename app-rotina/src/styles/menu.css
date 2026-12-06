@@ -1,0 +1,31 @@
+/* Menu principal em tela cheia. */
+.main-menu { position: fixed; inset: 0; margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); border: 0; border-radius: 0; background: var(--menu-overlay); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; backdrop-filter: blur(8px); }
+/* Sem place-items: a margem automática centraliza quando cabe e permite rolar desde o topo quando não cabe. */
+.main-menu[open] { display: grid; }
+.main-menu::backdrop { background: rgba(2, 6, 23, .36); }
+.main-menu-content { display: flex; flex-direction: column; width: min(100%, 560px); margin: auto; }
+.main-menu nav { display: flex; flex-direction: column; gap: 10px; }
+.main-menu-area { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.main-menu-area h2 { margin: 0 0 6px; padding-inline: 5px; color: var(--primary-text); font-family: inherit; font-size: .83rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.main-menu-area-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.main-menu nav button { width: 100%; min-height: 44px; padding: 7px 8px; text-align: center; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.main-menu nav button[aria-current='page'] { color: var(--primary-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.main-menu-utility { padding-top: 9px; border-top: 1px solid var(--line); }
+.main-menu-actions { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.main-menu-actions > span { display: block; margin-bottom: 8px; color: var(--muted); text-align: center; font-size: .82rem; }
+.main-menu-actions > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.main-menu-actions button { min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-soft); }
+.main-menu-close { display: flex; align-items: center; justify-content: center; align-self: center; width: 48px; height: 48px; margin-top: 16px; padding: 0; background: transparent; border: 0; border-radius: 50%; }
+.main-menu button:hover { background: var(--surface-soft); }
+.main-menu[open] .main-menu-content { animation: menu-arrive 180ms ease-out; }
+@keyframes menu-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .main-menu[open] .main-menu-content { animation: none; } }
+@media (max-height: 540px) {
+  .main-menu { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .main-menu nav { gap: 5px; }
+  .main-menu-area { padding: 5px 8px; }
+  .main-menu-area h2 { margin-bottom: 2px; }
+  .main-menu nav button { min-height: 44px; padding-block: 4px; }
+  .main-menu-actions { margin-top: 8px; padding-top: 8px; }
+  .main-menu-close { margin-top: 8px; }
+}
